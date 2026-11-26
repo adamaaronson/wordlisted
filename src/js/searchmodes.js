@@ -454,8 +454,7 @@ const searchModes = [
         desc: 'Words whose letters are in reverse alphabetical order; e.g. WRONGED.',
         fields: [],
         type: searchTypes.SINGLE,
-        func: () => (x) =>
-          Wordplay.isAlphabetical([...x].toReversed().join('')),
+        func: () => (x) => Wordplay.isAlphabetical(Wordplay.reverse(x)),
       },
       {
         value: 'alternating-vowels',
@@ -473,6 +472,31 @@ const searchModes = [
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.canBeWrittenOnAlphabetCircle(x),
+      },
+      {
+        value: 'alphabet-zigzag',
+        label: 'Alphabet zigzag (new!)',
+        desc: 'Words whose letters alternate between moving earlier and later in the alphabet; e.g. DECRIMINALIZATIONS.',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isAlphabetZigZag(x),
+      },
+      {
+        value: 'alphabet',
+        label: 'Alphabetically outward (new!)',
+        desc: 'Words whose letters are each either alphabetically earlier than all previous letters or later than all previous letters; e.g. KILOHERTZ.',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isAlphabeticallyOutward(x),
+      },
+      {
+        value: 'alphabet',
+        label: 'Alphabetically inward (new!)',
+        desc: 'Words whose letters are each either alphabetically earlier than all following letters or later than all following letters; e.g. AUDITORS.',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.isAlphabeticallyOutward(Wordplay.reverse(x)),
       },
     ],
   },

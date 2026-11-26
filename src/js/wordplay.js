@@ -559,4 +559,43 @@ export default class Wordplay {
 
     return true;
   }
+
+  static isAlphabetZigZag(word) {
+    for (let i = 0; i < word.length - 2; i++) {
+      const a = word.charCodeAt(i);
+      const b = word.charCodeAt(i + 1);
+      const c = word.charCodeAt(i + 2);
+
+      if (a === b || b === c) {
+        return false;
+      }
+      if ((a < b && b < c) || (a > b && b > c)) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  static isAlphabeticallyOutward(word) {
+    if (!this.isIsogram(word)) {
+      return false;
+    }
+
+    let min = undefined;
+    let max = undefined;
+    for (let i = 0; i < word.length; i++) {
+      const c = word.charCodeAt(i);
+      if (!min || c < min) {
+        min = c;
+      }
+      if (!max || c > max) {
+        max = c;
+      }
+      if (max !== c && min !== c) {
+        return false;
+      }
+    }
+    return true;
+  }
 }
