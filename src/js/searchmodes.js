@@ -8,7 +8,7 @@ const searchModes = [
       {
         value: 'simple-search',
         label: 'Simple search',
-        desc: 'Words matching the given letter pattern, where <code>?</code> is one wildcard letter and <code>*</code> is any number of wildcard letters; e.g. <code>A?E*E</code> yields AWESOME.',
+        desc: 'Words matching the given letter pattern, where <code>?</code> is one wildcard letter and <code>*</code> is any number of wildcard letters, e.g. <code>A?E*E</code> yields AWESOME',
         fields: ['Pattern'],
         type: searchTypes.SINGLE,
         func: (pattern) => (x) => Wordplay.matchesPattern(x, pattern),
@@ -16,7 +16,7 @@ const searchModes = [
       {
         value: 'regex',
         label: 'Regex',
-        desc: "Words matching the given regex pattern; e.g. <code>^S.*[AEIOU]{4}</code> yields SEQUOIA. If you're new to regex, regexone.com has a great tutorial.",
+        desc: "Words matching the given regex pattern, e.g. <code>^S.*[AEIOU]{4}</code> yields SEQUOIA. If you're new to regex, regexone.com has a great tutorial.",
         fields: ['Regex'],
         type: searchTypes.SINGLE,
         func: (regex) => (x) => Wordplay.matchesRegex(x, regex),
@@ -29,7 +29,7 @@ const searchModes = [
       {
         value: 'anagram',
         label: 'Anagram',
-        desc: 'Words formed by rearranging the letters of the given word; e.g. LINDSEY yields SNIDELY.',
+        desc: 'Words formed by rearranging the letters of the given word, e.g. LINDSEY yields SNIDELY',
         fields: ['Word'],
         type: searchTypes.SINGLE,
         func: (word) => (x) => Wordplay.areAnagrams(x, word) && x !== word,
@@ -37,7 +37,7 @@ const searchModes = [
       {
         value: 'made-from-letters',
         label: 'Made from letters',
-        desc: 'Words that can be made from the letters in the given word; e.g. PARENTING yields PREGNANT.',
+        desc: 'Words that can be made from the letters in the given word, e.g. PARENTING yields PREGNANT',
         fields: ['Word'],
         type: searchTypes.SINGLE,
         func: (tiles) => (x) => Wordplay.isScrabbleWord(x, tiles),
@@ -45,7 +45,7 @@ const searchModes = [
       {
         value: 'hidden-anagram',
         label: 'Hidden anagram',
-        desc: 'Words containing an anagram of the given word; e.g. HOLLY yields TALLYHO.',
+        desc: 'Words containing an anagram of the given word, e.g. HOLLY yields TALLYHO',
         fields: ['Word'],
         type: searchTypes.SINGLE,
         func: (word) => (x) => Wordplay.containsAnagram(x, word),
@@ -53,7 +53,7 @@ const searchModes = [
       {
         value: 'almost-anagram',
         label: 'Almost anagram',
-        desc: 'Words that become an anagram of the given word if you change a certain number of letters; e.g. ANAGRAM with 1 yields GRANDMA.',
+        desc: 'Words that become an anagram of the given word if you change a certain number of letters, e.g. ANAGRAM with 1 yields GRANDMA',
         fields: ['Word', 'Number of changes'],
         type: searchTypes.SINGLE,
         func: (word, num) => (x) =>
@@ -62,7 +62,7 @@ const searchModes = [
       {
         value: 'letter-bank',
         label: 'Letter bank',
-        desc: 'Words with the same set of letters as the given word, ignoring repeated letters; e.g. TIME MACHINE yields MATHEMATICIAN.',
+        desc: 'Words with the same set of letters as the given word, ignoring repeated letters, e.g. TIME MACHINE yields MATHEMATICIAN',
         fields: ['Word'],
         type: searchTypes.SINGLE,
         func: (word) => (x) => Wordplay.isLetterBank(x, word),
@@ -70,7 +70,7 @@ const searchModes = [
       {
         value: 'required-letters',
         label: 'Required letters',
-        desc: 'Words that contain all of the given letters, regardless of order; e.g. RSTUVW yields LIVERWURST.',
+        desc: 'Words that contain all of the given letters, regardless of order, e.g. RSTUVW yields LIVERWURST',
         fields: ['Letters'],
         type: searchTypes.SINGLE,
         func: (letters) => (x) => Wordplay.isScrabbleWord(letters, x),
@@ -78,7 +78,7 @@ const searchModes = [
       {
         value: 'forbidden-letters',
         label: 'Forbidden letters',
-        desc: 'Words that contain none of the given letters; e.g. AEIOU yields RHYTHM.',
+        desc: 'Words that contain none of the given letters, e.g. AEIOU yields RHYTHM',
         fields: ['Letters'],
         type: searchTypes.SINGLE,
         func: (letters) => (x) => Wordplay.usesNoLettersFrom(x, letters),
@@ -86,7 +86,7 @@ const searchModes = [
       {
         value: 'limited-alphabet',
         label: 'Limited alphabet',
-        desc: 'Words that can be written using only the given letters, any number of times; e.g. ABCDEFG yields CABBAGE.',
+        desc: 'Words that can be written using only the given letters, any number of times, e.g. ABCDEFG yields CABBAGE',
         fields: ['Letters'],
         type: searchTypes.SINGLE,
         func: (alphabet) => (x) => Wordplay.usesLettersFrom(x, alphabet),
@@ -99,7 +99,7 @@ const searchModes = [
       {
         value: 'kangaroo-word',
         label: 'Kangaroo word',
-        desc: 'Words that contain the letters of the given word in order, but not necessarily consecutively; e.g. RAUCOUS yields RAMBUNCTIOUS.',
+        desc: 'Words that contain the letters of the given word in order, but not necessarily consecutively, e.g. RAUCOUS yields RAMBUNCTIOUS',
         fields: ['Word'],
         type: searchTypes.SINGLE,
         func: (word) => (x) => Wordplay.isSpread(word, x),
@@ -107,7 +107,7 @@ const searchModes = [
       {
         value: 'joey-word',
         label: 'Joey word',
-        desc: 'Words contained in the letters of the given word in order, but not necessarily consecutively; e.g. MASCULINE yields MALE.',
+        desc: 'Words contained in the letters of the given word in order, but not necessarily consecutively, e.g. MASCULINE yields MALE',
         fields: ['Word'],
         type: searchTypes.SINGLE,
         func: (word) => (x) => Wordplay.isSpread(x, word),
@@ -115,7 +115,7 @@ const searchModes = [
       {
         value: 'bookends',
         label: 'Bookends',
-        desc: 'Words formed by slicing the given word in two and adding letters inside; e.g. CRUST yields CRUMBLIEST.',
+        desc: 'Words formed by slicing the given word in two and adding letters inside, e.g. CRUST yields CRUMBLIEST',
         fields: ['Word'],
         type: searchTypes.SINGLE,
         func: (word) => (x) => Wordplay.isSandwichWord(x, word),
@@ -123,7 +123,7 @@ const searchModes = [
       {
         value: 'dead-center',
         label: 'Dead center',
-        desc: 'Words that contain the given word in the exact center; e.g. ABE yields ALPHABETIZE.',
+        desc: 'Words that contain the given word in the exact center, e.g. ABE yields ALPHABETIZE',
         fields: ['Center'],
         type: searchTypes.SINGLE,
         func: (center) => (x) => Wordplay.isDeadCenter(x, center),
@@ -131,7 +131,7 @@ const searchModes = [
       {
         value: 'letter-changes',
         label: 'Letter changes',
-        desc: 'Words that result from changing a certain number of letters in the given word; e.g. PERPETRATE with 1 yields PERPETUATE.',
+        desc: 'Words that result from changing a certain number of letters in the given word, e.g. PERPETRATE with 1 yields PERPETUATE',
         fields: ['Word', 'Number of changes'],
         type: searchTypes.SINGLE,
         func: (word, num) => (x) => Wordplay.isDistance(x, word, parseInt(num)),
@@ -139,7 +139,7 @@ const searchModes = [
       {
         value: 'consonantcy',
         label: 'Consonantcy',
-        desc: 'Words with the same consonants in the same order as the given word; e.g. AMONG US yields MONGOOSE.',
+        desc: 'Words with the same consonants in the same order as the given word, e.g. AMONG US yields MONGOOSE',
         fields: ['Word'],
         type: searchTypes.SINGLE,
         func: (word) => (x) => Wordplay.isConsonantcy(x, word),
@@ -147,7 +147,7 @@ const searchModes = [
       {
         value: 'vowelcy',
         label: 'Vowelcy',
-        desc: 'Words with the same vowels in the same order as the given word; e.g. SEQUOIA yields EUPHORIA.',
+        desc: 'Words with the same vowels in the same order as the given word, e.g. SEQUOIA yields EUPHORIA',
         fields: ['Word'],
         type: searchTypes.SINGLE,
         func: (word) => (x) => Wordplay.isVowelcy(x, word),
@@ -155,7 +155,7 @@ const searchModes = [
       {
         value: 'cryptogram',
         label: 'Cryptogram',
-        desc: 'Words with the same cryptogram pattern as the given word; e.g. ALFALFA yields ENTENTE.',
+        desc: 'Words with the same cryptogram pattern as the given word, e.g. ALFALFA yields ENTENTE',
         fields: ['Word'],
         type: searchTypes.SINGLE,
         func: (word) => (x) => Wordplay.areCryptograms(x, word),
@@ -168,7 +168,7 @@ const searchModes = [
       {
         value: 'replace-one',
         label: 'Replace one',
-        desc: 'Pairs of words formed by replacing one occurrence of one group of letters with another; e.g. replacing S with GR yields SOUNDS → GROUNDS.',
+        desc: 'Pairs of words formed by replacing one occurrence of one group of letters with another, e.g. replacing S with GR yields SOUNDS → GROUNDS',
         fields: ['Replace one', 'With'],
         type: searchTypes.MULTIPAIRS,
         func: (replace, with_) => (x) => Wordplay.replaceOne(x, replace, with_),
@@ -176,7 +176,7 @@ const searchModes = [
       {
         value: 'replace-all',
         label: 'Replace all',
-        desc: 'Pairs of words formed by replacing all occurrences of one group of letters with another; e.g. replacing S with SS yields POSES → POSSESS.',
+        desc: 'Pairs of words formed by replacing all occurrences of one group of letters with another, e.g. replacing S with SS yields POSES → POSSESS',
         fields: ['Replace all', 'With'],
         type: searchTypes.PAIRS,
         func: (replace, with_) => (x) => x.replaceAll(replace, with_),
@@ -184,7 +184,7 @@ const searchModes = [
       {
         value: 'replace-any',
         label: 'Replace anything',
-        desc: 'Pairs of words formed by replacing any equal-length string of letters with the given letters; e.g. THE yields ANTIBIOTIC → ANTITHETIC',
+        desc: 'Pairs of words formed by replacing any equal-length string of letters with the given letters, e.g. THE yields ANTIBIOTIC → ANTITHETIC',
         fields: ['Letters'],
         type: searchTypes.MULTIPAIRS,
         func: (letters) => (x) => Wordplay.replaceAny(x, letters),
@@ -192,7 +192,7 @@ const searchModes = [
       {
         value: 'delete-one',
         label: 'Add or remove one',
-        desc: 'Pairs of words formed by adding or removing one instance of a group of letters; e.g. removing T yields MEDITATE → MEDIATE.',
+        desc: 'Pairs of words formed by adding or removing one instance of a group of letters, e.g. removing T yields MEDITATE → MEDIATE',
         fields: ['Letters'],
         type: searchTypes.MULTIPAIRS,
         func: (str) => (x) => Wordplay.replaceOne(x, str, ''),
@@ -200,7 +200,7 @@ const searchModes = [
       {
         value: 'delete-all',
         label: 'Add or remove all',
-        desc: 'Pairs of words formed by adding or removing all instances of a group of letters; e.g. removing ER yields DERRIERES → DRIES.',
+        desc: 'Pairs of words formed by adding or removing all instances of a group of letters, e.g. removing ER yields DERRIERES → DRIES',
         fields: ['Letters'],
         type: searchTypes.PAIRS,
         func: (str) => (x) => x.replaceAll(str, ''),
@@ -208,7 +208,7 @@ const searchModes = [
       {
         value: 'remove-joey',
         label: 'Add or remove joey',
-        desc: 'Pairs of words formed by adding or removing the given letters in order, but not necessarily consecutively; e.g. JOEY yields JOURNEY → URN.',
+        desc: 'Pairs of words formed by adding or removing the given letters in order, but not necessarily consecutively, e.g. JOEY yields JOURNEY → URN',
         fields: ['Letters'],
         type: searchTypes.MULTIPAIRS,
         func: (str) => (x) => Wordplay.removeJoey(x, str),
@@ -216,7 +216,7 @@ const searchModes = [
       {
         value: 'prefix',
         label: 'Add prefix',
-        desc: 'Pairs of words formed by inserting a group of letters at the beginning; e.g. ADAM yields ANT → ADAMANT.',
+        desc: 'Pairs of words formed by inserting a group of letters at the beginning, e.g. ADAM yields ANT → ADAMANT',
         fields: ['Prefix'],
         type: searchTypes.PAIRS,
         func: (str) => (x) => str + x,
@@ -224,7 +224,7 @@ const searchModes = [
       {
         value: 'suffix',
         label: 'Add suffix',
-        desc: 'Pairs of words formed by inserting a group of letters at the end; e.g. NUT yields DOUGH → DOUGHNUT.',
+        desc: 'Pairs of words formed by inserting a group of letters at the end, e.g. NUT yields DOUGH → DOUGHNUT',
         fields: ['Suffix'],
         type: searchTypes.PAIRS,
         func: (str) => (x) => x + str,
@@ -232,7 +232,7 @@ const searchModes = [
       {
         value: 'anagramwith',
         label: 'Anagram with',
-        desc: 'Pairs of words formed by anagramming one word along with the given word; e.g. FOUR yields TEN → FORTUNE.',
+        desc: 'Pairs of words formed by anagramming one word along with the given word, e.g. FOUR yields TEN → FORTUNE',
         fields: ['Word'],
         type: searchTypes.MAPPAIRS,
         func: (word) => (x) => x + word,
@@ -241,7 +241,7 @@ const searchModes = [
       {
         value: 'twowordanagram',
         label: 'Two-word anagram',
-        desc: 'Pairs of words that anagram to the given word; e.g. ASTRONOMER yields MOON → STARER.',
+        desc: 'Pairs of words that anagram to the given word, e.g. ASTRONOMER yields MOON → STARER',
         fields: ['Word'],
         type: searchTypes.MAPPAIRS,
         func: (word) => (x) => Wordplay.subtract(word, x),
@@ -250,7 +250,7 @@ const searchModes = [
       {
         value: 'beheadments',
         label: 'Beheadments',
-        desc: 'Pairs of words formed by removing the first letter; e.g. EQUALITY → QUALITY.',
+        desc: 'Pairs of words formed by removing the first letter, e.g. EQUALITY → QUALITY',
         fields: [],
         type: searchTypes.PAIRS,
         func: () => (x) => x.slice(1),
@@ -258,7 +258,7 @@ const searchModes = [
       {
         value: 'curtailments',
         label: 'Curtailments',
-        desc: 'Pairs of words formed by removing the last letter, not including removing the S from regular plurals; e.g. MAGNETON → MAGNETO.',
+        desc: 'Pairs of words formed by removing the last letter, not including removing the S from regular plurals, e.g. MAGNETON → MAGNETO',
         fields: [],
         type: searchTypes.PAIRS,
         func: () => (x) =>
@@ -267,7 +267,7 @@ const searchModes = [
       {
         value: 'sidesplitting',
         label: 'Side splitting',
-        desc: 'Pairs of words formed by removing the first and last letter; e.g. SLOBBIEST → LOBBIES.',
+        desc: 'Pairs of words formed by removing the first and last letter, e.g. SLOBBIEST → LOBBIES',
         fields: [],
         type: searchTypes.PAIRS,
         func: () => (x) => x.slice(1, x.length - 1),
@@ -275,7 +275,7 @@ const searchModes = [
       {
         value: 'letter-swap',
         label: 'Letter swap',
-        desc: 'Pairs of words formed by replacing all occurrences of one string with another and vice versa, e.g. A and O yields ARGON → ORGAN.',
+        desc: 'Pairs of words formed by replacing all occurrences of one string with another and vice versa, e.g. A and O yields ARGON → ORGAN',
         fields: ['Swap', 'With'],
         type: searchTypes.PAIRS,
         func: (swap, with_) => (x) => Wordplay.letterSwap(x, swap, with_),
@@ -283,7 +283,7 @@ const searchModes = [
       {
         value: 'add-inside',
         label: 'Add inside',
-        desc: 'Pairs of words formed by slicing a word in two and adding the given word on the inside, e.g. EEL yields TRESS → TREELESS.',
+        desc: 'Pairs of words formed by slicing a word in two and adding the given word on the inside, e.g. EEL yields TRESS → TREELESS',
         fields: ['Word'],
         type: searchTypes.MULTIPAIRS,
         func: (word) => (x) => Wordplay.addInside(x, word),
@@ -291,7 +291,7 @@ const searchModes = [
       {
         value: 'add-outside',
         label: 'Add outside',
-        desc: 'Pairs of words formed by slicing the given word in two and adding a word on the inside, e.g. FRANCE yields EEL → FREELANCE.',
+        desc: 'Pairs of words formed by slicing the given word in two and adding a word on the inside, e.g. FRANCE yields EEL → FREELANCE',
         fields: ['Word'],
         type: searchTypes.MULTIPAIRS,
         func: (word) => (x) => Wordplay.addInside(word, x),
@@ -299,7 +299,7 @@ const searchModes = [
       {
         value: 'regex-replacement',
         label: 'Regex replacement',
-        desc: 'Pairs of words formed by performing a regex-based replacement, e.g. <code>^..(.*)$</code> and <code>$1</code> yields HEADDRESS → ADDRESS.',
+        desc: 'Pairs of words formed by performing a regex-based replacement, e.g. <code>^..(.*)$</code> and <code>$1</code> yields HEADDRESS → ADDRESS',
         fields: ['Replace', 'With'],
         type: searchTypes.PAIRS,
         func: (replace, with_) => (x) => x.replace(new RegExp(replace), with_),
@@ -371,7 +371,7 @@ const searchModes = [
       {
         value: 'palindromes',
         label: 'Palindromes',
-        desc: 'Words spelled the same forward and backward; e.g. RACECAR.',
+        desc: 'Words spelled the same forward and backward, e.g. RACECAR',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isPalindrome(x),
@@ -379,7 +379,7 @@ const searchModes = [
       {
         value: 'semordnilaps',
         label: 'Semordnilaps',
-        desc: 'Pairs of words that reverse to each other; e.g. DESSERTS → STRESSED.',
+        desc: 'Pairs of words that reverse to each other, e.g. DESSERTS → STRESSED',
         fields: [],
         type: searchTypes.PAIRS,
         func: () => (x) => Wordplay.getSemordnilap(x),
@@ -387,7 +387,7 @@ const searchModes = [
       {
         value: 'isograms',
         label: 'Isograms',
-        desc: 'Words containing no repeating letters; e.g. UNCOPYRIGHTABLE.',
+        desc: 'Words containing no repeating letters, e.g. UNCOPYRIGHTABLE',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isIsogram(x),
@@ -395,7 +395,7 @@ const searchModes = [
       {
         value: 'supervocalics',
         label: 'Supervocalics',
-        desc: 'Words containing all five vowels exactly once; e.g. EDUCATION.',
+        desc: 'Words containing all five vowels exactly once, e.g. EDUCATION',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isSupervocalic(x),
@@ -403,7 +403,7 @@ const searchModes = [
       {
         value: 'monovocs',
         label: 'Monovocs',
-        desc: 'Words containing only one type of vowel; e.g. RELENTLESSNESS.',
+        desc: 'Words containing only one type of vowel, e.g. RELENTLESSNESS',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isMonovoc(x),
@@ -411,7 +411,7 @@ const searchModes = [
       {
         value: 'repeaters',
         label: 'Repeaters',
-        desc: 'Words whose left and right halves are identical; e.g. HOTSHOTS.',
+        desc: 'Words whose left and right halves are identical, e.g. HOTSHOTS',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isRepeater(x),
@@ -419,7 +419,7 @@ const searchModes = [
       {
         value: 'neckouts',
         label: 'Neckouts',
-        desc: 'Words whose left and right halves are anagrams; e.g. INTESTINES.',
+        desc: 'Words whose left and right halves are anagrams, e.g. INTESTINES',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isNeckout(x),
@@ -427,7 +427,7 @@ const searchModes = [
       {
         value: 'rectangular',
         label: 'Rectangular',
-        desc: 'Words whose letters all appear multiple times with the same frequency; e.g. HAPPENCHANCE.',
+        desc: 'Words whose letters all appear multiple times with the same frequency, e.g. HAPPENCHANCE',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isRectangular(x),
@@ -435,7 +435,7 @@ const searchModes = [
       {
         value: 'triangular',
         label: 'Triangular',
-        desc: 'Words whose letters can be arranged in a triangle with same-letter rows; e.g. REMEMBERER.',
+        desc: 'Words whose letters can be arranged in a triangle with same-letter rows, e.g. REMEMBERER',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isTriangular(x),
@@ -443,7 +443,7 @@ const searchModes = [
       {
         value: 'alphabetical',
         label: 'Alphabetical',
-        desc: 'Words whose letters are in alphabetical order; e.g. FORTY.',
+        desc: 'Words whose letters are in alphabetical order, e.g. FORTY',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isAlphabetical(x),
@@ -451,7 +451,7 @@ const searchModes = [
       {
         value: 'reverse-alphabetical',
         label: 'Reverse alphabetical',
-        desc: 'Words whose letters are in reverse alphabetical order; e.g. WRONGED.',
+        desc: 'Words whose letters are in reverse alphabetical order, e.g. WRONGED',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isAlphabetical(Wordplay.reverse(x)),
@@ -459,7 +459,7 @@ const searchModes = [
       {
         value: 'alternating-vowels',
         label: 'Alternating vowels',
-        desc: 'Words that alternate between consonants and vowels; e.g. OVERIMAGINATIVE.',
+        desc: 'Words that alternate between consonants and vowels, e.g. OVERIMAGINATIVE',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) =>
@@ -468,7 +468,7 @@ const searchModes = [
       {
         value: 'alphabet-circle',
         label: 'Alphabet circle (new!)',
-        desc: 'Words that can be written on an alphabet circle without intersecting; e.g. BEGLAMOURS.',
+        desc: 'Words that can be written on an alphabet circle without intersecting, e.g. BEGLAMOURS',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.canBeWrittenOnAlphabetCircle(x),
@@ -476,7 +476,7 @@ const searchModes = [
       {
         value: 'alphabet-zigzag',
         label: 'Alphabet zigzag (new!)',
-        desc: 'Words whose letters alternate between moving earlier and later in the alphabet; e.g. DECRIMINALIZATIONS.',
+        desc: 'Words whose letters alternate between moving earlier and later in the alphabet, e.g. DECRIMINALIZATIONS',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isAlphabetZigZag(x),
@@ -484,7 +484,7 @@ const searchModes = [
       {
         value: 'alphabet',
         label: 'Alphabetically outward (new!)',
-        desc: 'Words whose letters are each either alphabetically earlier than all previous letters or later than all previous letters; e.g. KILOHERTZ.',
+        desc: 'Words whose letters are each either alphabetically earlier than all previous letters or later than all previous letters, e.g. KILOHERTZ',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isAlphabeticallyOutward(x),
@@ -492,7 +492,7 @@ const searchModes = [
       {
         value: 'alphabet',
         label: 'Alphabetically inward (new!)',
-        desc: 'Words whose letters are each either alphabetically earlier than all following letters or later than all following letters; e.g. AUDITORS.',
+        desc: 'Words whose letters are each either alphabetically earlier than all following letters or later than all following letters, e.g. AUDITORS',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) =>
@@ -506,7 +506,7 @@ const searchModes = [
       {
         value: 'spelling-bee',
         label: 'Spelling Bee solver',
-        desc: 'Words that can be spelled in the New York Times Spelling Bee game, i.e. must contain the center letter, must use only the given letters, and must be at least four letters.',
+        desc: 'Words that can be spelled in the New York Times Spelling Bee game, i.e. must contain the center letter, must use only the given letters, and must be at least four letters',
         fields: ['Center letter', 'Outer letters'],
         type: searchTypes.SINGLE,
         func: (center, outer) => (x) => Wordplay.spellingBee(x, center, outer),
