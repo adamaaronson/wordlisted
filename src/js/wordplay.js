@@ -519,4 +519,44 @@ export default class Wordplay {
     removeFrom(0, 0, '');
     return [...possibilities];
   }
+
+  static doAlphabetCircleChordsIntersect(chord1, chord2) {
+    const offset = chord1[0];
+    chord1 = [(chord1[0] - offset + 26) % 26, (chord1[1] - offset + 26) % 26];
+    chord2 = [(chord2[0] - offset + 26) % 26, (chord2[1] - offset + 26) % 26];
+
+    const [, b] = chord1;
+    const [c, d] = chord2;
+
+    return (c > b && d < b) || (c < b && d > b);
+  }
+
+  static canBeWrittenOnAlphabetCircle(word) {
+    if (!this.isIsogram(word)) return false;
+
+    const chords = [];
+    const a = 'a'.charCodeAt(0);
+
+    for (let i = 0; i < word.length - 1; i++) {
+      chords.push([word.charCodeAt(i) - a, word.charCodeAt(i + 1) - a]);
+    }
+
+    for (const chord1 of chords) {
+      for (const chord2 of chords) {
+        if (
+          chord1 === chord2 ||
+          chord1[0] === chord2[1] ||
+          chord1[1] === chord2[0]
+        ) {
+          continue;
+        }
+
+        if (this.doAlphabetCircleChordsIntersect(chord1, chord2)) {
+          return false;
+        }
+      }
+    }
+
+    return true;
+  }
 }

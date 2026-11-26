@@ -466,6 +466,14 @@ const searchModes = [
         func: () => (x) =>
           Wordplay.matchesRegex(x, /^[aeiouy]?([^aeiou][aeiouy])*[^aeiou]?$/),
       },
+      {
+        value: 'alphabet-circle',
+        label: 'Alphabet circle (new!)',
+        desc: 'Words that can be written on an alphabet circle without intersecting; e.g. BEGLAMOURS.',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.canBeWrittenOnAlphabetCircle(x),
+      },
     ],
   },
   {
