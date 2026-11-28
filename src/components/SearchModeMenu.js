@@ -38,6 +38,7 @@ export default class SearchModeMenu extends Component {
           onChange={this.handleChange}
           isSearchable={false}
           components={{ SingleValue }}
+          maxMenuHeight={800}
           theme={(theme) => ({
             ...theme,
             colors: {
