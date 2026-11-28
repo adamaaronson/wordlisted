@@ -584,6 +584,14 @@ const searchModes = [
         func: () => (x) => Wordplay.usesLettersFrom(x, 'ABCDEFG'),
       },
       {
+        value: 'one-point-scrabble-tiles',
+        label: 'One-point Scrabble tiles',
+        desc: 'Words spelled with AEILNORSTU, the one-point Scrabble tiles, e.g. INSTANTANEOUSNESSES',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'AEILNORSTU'),
+      },
+      {
         value: 'element-symbols',
         label: 'Element symbols',
         desc: 'Words spelled with element symbols, e.g. NoNRePReSeNTaTiONaLiSmS',
