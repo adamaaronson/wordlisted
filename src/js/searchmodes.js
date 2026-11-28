@@ -467,7 +467,7 @@ const searchModes = [
       },
       {
         value: 'alphabet-circle',
-        label: 'Alphabet circle (new!)',
+        label: 'Alphabet circle',
         desc: 'Words that can be written on an alphabet circle without intersecting, e.g. BEGLAMOURS',
         fields: [],
         type: searchTypes.SINGLE,
@@ -475,7 +475,7 @@ const searchModes = [
       },
       {
         value: 'alphabet-zigzag',
-        label: 'Alphabet zigzag (new!)',
+        label: 'Alphabet zigzag',
         desc: 'Words whose letters alternate between moving earlier and later in the alphabet, e.g. DECRIMINALIZATIONS',
         fields: [],
         type: searchTypes.SINGLE,
@@ -483,7 +483,7 @@ const searchModes = [
       },
       {
         value: 'alphabet',
-        label: 'Alphabetically outward (new!)',
+        label: 'Alphabetically outward',
         desc: 'Words whose letters are each either alphabetically earlier than all previous letters or later than all previous letters, e.g. KILOHERTZ',
         fields: [],
         type: searchTypes.SINGLE,
@@ -491,12 +491,137 @@ const searchModes = [
       },
       {
         value: 'alphabet',
-        label: 'Alphabetically inward (new!)',
+        label: 'Alphabetically inward',
         desc: 'Words whose letters are each either alphabetically earlier than all following letters or later than all following letters, e.g. AUDITORS',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) =>
           Wordplay.isAlphabeticallyOutward(Wordplay.reverse(x)),
+      },
+    ],
+  },
+  {
+    label: 'Limited alphabets (new!)',
+    options: [
+      {
+        value: 'odd-letters',
+        label: 'Odd letters',
+        desc: 'Words spelled with ACEGIKMOQSUWY, the odd-numbered letters of the alphabet, e.g. MASSASAUGAS',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'ACEGIKMOQSUWY'),
+      },
+      {
+        value: 'even-letters',
+        label: 'Even letters',
+        desc: 'Words spelled with BDFHJLNPRTVXZ, the even-numbered letters of the alphabet, e.g. PHPHT',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'BDFHJLNPRTVXZ'),
+      },
+      {
+        value: 'first-half-of-alphabet',
+        label: 'First half of alphabet',
+        desc: 'Words spelled with ABCDEFGHIJKLM, the first half of the alphabet, e.g. BLACKMAILED',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'ABCDEFGHIJKLM'),
+      },
+      {
+        value: 'second-half-of-alphabet',
+        label: 'Second half of alphabet',
+        desc: 'Words spelled with NOPQRSTUVWXYZ, the second half of the alphabet, e.g. NONSUPPORTS',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'NOPQRSTUVWXYZ'),
+      },
+      {
+        value: 'music-notes',
+        label: 'Music notes',
+        desc: 'Words spelled with ABCDEFG, e.g. CABBAGED',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'ABCDEFG'),
+      },
+      {
+        value: 'element-symbols',
+        label: 'Element symbols',
+        desc: 'Words spelled with element symbols, e.g. NoNRePReSeNTaTiONaLiSmS',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.matchesRegex(
+            x,
+            /^(H|HE|LI|BE|B|C|N|O|F|NE|NA|MG|AL|SI|P|S|CL|AR|K|CA|SC|TI|V|CR|MN|FE|CO|NI|CU|ZN|GA|GE|AS|SE|BR|KR|RB|SR|Y|ZR|NB|MO|TC|RU|RH|PD|AG|CD|IN|SN|SB|TE|I|XE|CS|BA|LA|CE|PR|ND|PM|SM|EU|GD|TB|DY|HO|ER|TM|YB|LU|HF|TA|W|RE|OS|IR|PT|AU|HG|TL|PB|BI|PO|AT|RN|FR|RA|AC|TH|PA|U|NP|PU|AM|CM|BK|CF|ES|FM|MD|NO|LR|RF|DB|SG|BH|HS|MT|DS|RG|CN|NH|FL|MC|LV|TS|OG)*$/,
+          ),
+      },
+      {
+        value: 'element-symbols',
+        label: 'One-letter element symbols',
+        desc: 'Words spelled with one-letter element symbols, e.g. INCONSPICUOUS',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'HBCNOFPSKVYIWU'),
+      },
+      {
+        value: 'two-letter-element-symbols',
+        label: 'Two-letter element symbols',
+        desc: 'Words spelled with two-letter element symbols, e.g. IrRePrEsSiBiLiTiEs',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.matchesRegex(
+            x,
+            /^(HE|LI|BE|NE|NA|MG|AL|SI|CL|AR|CA|SC|TI|CR|MN|FE|CO|NI|CU|ZN|GA|GE|AS|SE|BR|KR|RB|SR|ZR|NB|MO|TC|RU|RH|PD|AG|CD|IN|SN|SB|TE|XE|CS|BA|LA|CE|PR|ND|PM|SM|EU|GD|TB|DY|HO|ER|TM|YB|LU|HF|TA|RE|OS|IR|PT|AU|HG|TL|PB|BI|PO|AT|RN|FR|RA|AC|TH|PA|NP|PU|AM|CM|BK|CF|ES|FM|MD|NO|LR|RF|DB|SG|BH|HS|MT|DS|RG|CN|NH|FL|MC|LV|TS|OG)*$/,
+          ),
+      },
+      {
+        value: 'us-state-abbreviations',
+        label: 'US state abbreviations',
+        desc: 'Words spelled with US state abbreviations, e.g. CASCARILLA',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.matchesRegex(
+            x,
+            /^(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)*$/,
+          ),
+      },
+      {
+        value: 'country-code-top-level-domains',
+        label: 'Country code top-level domains',
+        desc: 'Words spelled with country code top-level domains (like .us and .ca), e.g. INCONCLUSIVENESSES',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.matchesRegex(
+            x,
+            /^(AC|AD|AE|AF|AG|AI|AL|AM|AO|AQ|AR|AS|AT|AU|AW|AX|AZ|BA|BB|BD|BE|BF|BG|BH|BI|BJ|BM|BN|BO|BQ|BR|BS|BT|BW|BY|BZ|CA|CC|CD|CF|CG|CH|CI|CK|CL|CM|CN|CO|CR|CU|CV|CW|CX|CY|CZ|DE|DJ|DK|DM|DO|DZ|EC|EE|EG|EH|ER|ES|ET|EU|FI|FJ|FK|FM|FO|FR|GA|GD|GE|GF|GG|GH|GI|GL|GM|GN|GP|GQ|GR|GS|GT|GU|GW|GY|HK|HM|HN|HR|HT|HU|ID|IE|IL|IM|IN|IO|IQ|IR|IS|IT|JE|JM|JO|JP|KE|KG|KH|KI|KM|KN|KP|KR|KW|KY|KZ|LA|LB|LC|LI|LK|LR|LS|LT|LU|LV|LY|MA|MC|MD|ME|MG|MH|MK|ML|MM|MN|MO|MP|MQ|MR|MS|MT|MU|MV|MW|MX|MY|MZ|NA|NC|NE|NF|NG|NI|NL|NO|NP|NR|NU|NZ|OM|PA|PE|PF|PG|PH|PK|PL|PM|PN|PR|PS|PT|PW|PY|QA|RE|RO|RS|RU|RW|SA|SB|SC|SD|SE|SG|SH|SI|SK|SL|SM|SN|SO|SR|SS|ST|SU|SV|SX|SY|SZ|TC|TD|TF|TG|TH|TJ|TK|TL|TM|TN|TO|TR|TT|TV|TW|TZ|UA|UG|UK|US|UY|UZ|VA|VC|VE|VG|VI|VN|VU|WF|WS|YE|YT|ZA|ZM|ZW)*$/,
+          ),
+      },
+      {
+        value: 'ioc-country-codes',
+        label: 'IOC country codes',
+        desc: 'Words spelled with IOC country codes (like USA and CAN), e.g. SOMNAMBULANT',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.matchesRegex(
+            x,
+            /^(AFG|ALB|ALG|AND|ANG|ANT|ARG|ARM|ARU|ASA|AUS|AUT|AZE|BAH|BAN|BAR|BDI|BEL|BEN|BER|BHU|BIH|BIZ|BLR|BOL|BOT|BRA|BRN|BRU|BUL|BUR|CAF|CAM|CAN|CAY|CGO|CHA|CHI|CHN|CIV|CMR|COD|COK|COL|COM|CPV|CRC|CRO|CUB|CYP|CZE|DEN|DJI|DMA|DOM|ECU|EGY|ERI|ESA|ESP|EST|ETH|FIJ|FIN|FRA|FSM|GAB|GAM|GBR|GBS|GEO|GEQ|GER|GHA|GRE|GRN|GUA|GUI|GUM|GUY|HAI|HKG|HON|HUN|INA|IND|IRI|IRL|IRQ|ISL|ISR|ISV|ITA|IVB|JAM|JOR|JPN|KAZ|KEN|KGZ|KIR|KOR|KOS|KSA|KUW|LAO|LAT|LBA|LBN|LBR|LCA|LES|LIE|LTU|LUX|MAD|MAR|MAS|MAW|MDA|MDV|MEX|MGL|MHL|MKD|MLI|MLT|MNE|MON|MOZ|MRI|MTN|MYA|NAM|NCA|NED|NEP|NGR|NIG|NOR|NRU|NZL|OMA|PAK|PAN|PAR|PER|PHI|PLE|PLW|PNG|POL|POR|PRK|PUR|QAT|ROU|RSA|RUS|RWA|SAM|SEN|SEY|SGP|SKN|SLE|SLO|SMR|SOL|SOM|SRB|SRI|SSD|STP|SUD|SUI|SUR|SVK|SWE|SWZ|SYR|TAN|TGA|THA|TJK|TKM|TLS|TOG|TPE|TTO|TUN|TUR|TUV|UAE|UGA|UKR|URU|USA|UZB|VAN|VEN|VIE|VIN|YEM|ZAM|ZIM)*$/,
+          ),
+      },
+      {
+        value: 'iso-language-codes',
+        label: 'ISO 639-1 language codes',
+        desc: 'Words spelled with ISO 639-1 language codes (like en and es), e.g. HISTOCOMPATIBILITIES',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.matchesRegex(
+            x,
+            /^(AB|AA|AF|AK|SQ|AM|AR|AN|HY|AS|AV|AE|AY|AZ|BM|BA|EU|BE|BN|BI|BS|BR|BG|MY|CA|CH|CE|NY|ZH|CU|CV|KW|CO|CR|HR|CS|DA|DV|NL|DZ|EN|EO|ET|EE|FO|FJ|FI|FR|FY|FF|GD|GL|LG|KA|DE|EL|KL|GN|GU|HT|HA|HE|HZ|HI|HO|HU|IS|IO|IG|ID|IA|IE|IU|IK|GA|IT|JA|JV|KN|KR|KS|KK|KM|KI|RW|KY|KV|KG|KO|KJ|KU|LO|LA|LV|LI|LN|LT|LU|LB|MK|MG|MS|ML|MT|GV|MI|MR|MH|MN|NA|NV|ND|NR|NG|NE|NO|NB|NN|OC|OJ|OR|OM|OS|PI|PS|FA|PL|PT|PA|QU|RO|RM|RN|RU|SE|SM|SG|SA|SC|SR|SN|SD|SI|SK|SL|SO|ST|ES|SU|SW|SS|SV|TL|TY|TG|TA|TT|TE|TH|BO|TI|TO|TS|TN|TR|TK|TW|UG|UK|UR|UZ|VE|VI|VO|WA|CY|WO|XH|II|YI|YO|ZA|ZU)*$/,
+          ),
       },
     ],
   },
