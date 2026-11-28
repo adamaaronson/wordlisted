@@ -482,7 +482,7 @@ const searchModes = [
         func: () => (x) => Wordplay.isAlphabetZigZag(x),
       },
       {
-        value: 'alphabet',
+        value: 'alphabetically-outward',
         label: 'Alphabetically outward',
         desc: 'Words whose letters are each either alphabetically earlier than all previous letters or later than all previous letters, e.g. KILOHERTZ',
         fields: [],
@@ -490,7 +490,7 @@ const searchModes = [
         func: () => (x) => Wordplay.isAlphabeticallyOutward(x),
       },
       {
-        value: 'alphabet',
+        value: 'alphabetically-inward',
         label: 'Alphabetically inward',
         desc: 'Words whose letters are each either alphabetically earlier than all following letters or later than all following letters, e.g. AUDITORS',
         fields: [],
@@ -604,7 +604,7 @@ const searchModes = [
           ),
       },
       {
-        value: 'element-symbols',
+        value: 'one-letter-element-symbols',
         label: 'One-letter element symbols',
         desc: 'Words spelled with one-letter element symbols, e.g. INCONSPICUOUS',
         fields: [],
