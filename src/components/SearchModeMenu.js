@@ -39,7 +39,6 @@ export default class SearchModeMenu extends Component {
           isSearchable={false}
           components={{ SingleValue }}
           maxMenuHeight={800}
-          menuPortalTarget={window.body}
           menuShouldScrollIntoView={false}
           theme={(theme) => ({
             ...theme,
