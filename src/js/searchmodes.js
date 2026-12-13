@@ -592,6 +592,14 @@ const searchModes = [
         func: () => (x) => Wordplay.usesLettersFrom(x, 'AEILNORSTU'),
       },
       {
+        value: 'nyc-subway-lines',
+        label: 'NYC subway lines',
+        desc: 'Words spelled with ABCDEFGJLMNQRSWZ, the NYC subway line letters, e.g. DEFENSELESSNESSES',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'ABCDEFGJLMNQRSWZ'),
+      },
+      {
         value: 'element-symbols',
         label: 'Element symbols',
         desc: 'Words spelled with element symbols, e.g. NoNRePReSeNTaTiONaLiSmS',
