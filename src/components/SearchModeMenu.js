@@ -18,7 +18,7 @@ export default function SearchModeMenu(props) {
       >
         <div className="search-mode-header">
           <div className="search-mode-name">{searchMode.label}</div>
-          <div className="chevron-down">
+          <div className="search-mode-list-icon">
             <FontAwesomeIcon icon={faBars}></FontAwesomeIcon>
           </div>
         </div>
