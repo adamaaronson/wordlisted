@@ -7,99 +7,56 @@
   margin-top: 28px;
 }
 
-.react-select {
-  .react-select__control {
-    background-color: $orange;
-    border: none;
-    cursor: pointer;
-    padding: 25px;
-    border-radius: 25px;
+.search-mode-button {
+  font-family: inherit;
+  text-align: left;
+  background-color: $orange;
+  border: none;
+  cursor: pointer;
+  padding: 25px;
+  border-radius: 25px;
+  position: relative;
+  width: 100%;
 
-    input {
-      height: 0px !important;
-    }
+  transition: 0.5s background-color;
 
-    transition: 0.5s background-color;
-
-    &:hover {
-      background-color: $light-orange;
-    }
+  &:hover {
+    background-color: $light-orange;
   }
+}
 
-  .search-mode-name {
-    color: $black;
-    font-size: 28px;
-    margin-bottom: 10px;
-    font-weight: bold;
+.search-mode-name {
+  color: $black;
+  font-size: 28px;
+  margin-bottom: 10px;
+  font-weight: bold;
 
-    @media (max-width: $mobile-width) {
-      font-size: 20px;
-    }
-  }
-
-  .search-mode-description {
-    color: $black;
-    opacity: 0.8;
-    font-size: 16px;
-    font-weight: normal;
-    line-height: 1.5em;
-
-    code {
-      font-weight: bold;
-      font-family: $mono-font;
-    }
-  }
-
-  .react-select__value-container {
-    min-height: 0 !important;
-    padding: 0 !important;
-    display: flex;
-  }
-
-  .react-select__input-container {
-    color: $black;
-  }
-
-  .react-select__indicator-separator {
-    display: none;
-  }
-
-  .react-select__dropdown-indicator {
-    path,
-    svg {
-      color: $black !important;
-    }
-
-    align-self: flex-start;
-    justify-self: center;
-    transform: scale(2.5) translateY(2px);
-    padding-top: 0;
-    padding-bottom: 0;
-
-    @media (max-width: $mobile-width) {
-      transform: scale(2);
-    }
-  }
-
-  .react-select__menu,
-  .react-select__menu-list {
-    border-radius: 10px;
-    background-color: $medium-gray;
-  }
-
-  .react-select__option {
-    color: $white;
+  @media (max-width: $mobile-width) {
     font-size: 20px;
+  }
+}
+
+.search-mode-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.search-mode-description {
+  color: $black;
+  opacity: 0.8;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.5em;
+
+  code {
     font-weight: bold;
-    cursor: pointer;
+    font-family: $mono-font;
   }
+}
 
-  .react-select__option--is-selected {
-    background-color: inherit;
-    color: $white;
-  }
-
-  .react-select__option--is-focused {
-    background-color: $decent-gray !important;
-  }
+.chevron-down {
+  font-size: 28px;
+  margin-top: -2px;
 }

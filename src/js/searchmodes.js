@@ -35,6 +35,15 @@ const searchModes = [
         func: (word) => (x) => Wordplay.areAnagrams(x, word) && x !== word,
       },
       {
+        value: 'twowordanagram',
+        label: 'Two-word anagram',
+        desc: 'Pairs of words that anagram to the given word, e.g. ASTRONOMER yields MOON → STARER',
+        fields: ['Word'],
+        type: searchTypes.MAPPAIRS,
+        func: (word) => (x) => Wordplay.subtract(word, x),
+        mapFunc: (x) => Wordplay.sort(x),
+      },
+      {
         value: 'made-from-letters',
         label: 'Made from letters',
         desc: 'Words that can be made from the letters in the given word, e.g. PARENTING yields PREGNANT',
@@ -236,15 +245,6 @@ const searchModes = [
         fields: ['Word'],
         type: searchTypes.MAPPAIRS,
         func: (word) => (x) => x + word,
-        mapFunc: (x) => Wordplay.sort(x),
-      },
-      {
-        value: 'twowordanagram',
-        label: 'Two-word anagram',
-        desc: 'Pairs of words that anagram to the given word, e.g. ASTRONOMER yields MOON → STARER',
-        fields: ['Word'],
-        type: searchTypes.MAPPAIRS,
-        func: (word) => (x) => Wordplay.subtract(word, x),
         mapFunc: (x) => Wordplay.sort(x),
       },
       {
@@ -501,7 +501,7 @@ const searchModes = [
     ],
   },
   {
-    label: 'Limited alphabets (new!)',
+    label: 'Limited alphabets',
     options: [
       {
         value: 'odd-letters',
@@ -578,10 +578,18 @@ const searchModes = [
       {
         value: 'music-notes',
         label: 'Music notes',
-        desc: 'Words spelled with ABCDEFG, e.g. CABBAGED',
+        desc: 'Words spelled with ABCDEFG, the music notes, e.g. CABBAGED',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.usesLettersFrom(x, 'ABCDEFG'),
+      },
+      {
+        value: 'roman-numerals',
+        label: 'Roman numerals',
+        desc: 'Words spelled with CDILMVX, the Roman numerals, e.g. IMIDIC',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'CDILMVX'),
       },
       {
         value: 'one-point-scrabble-tiles',

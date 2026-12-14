@@ -14,7 +14,7 @@
   z-index: 1000;
   opacity: 1;
 
-  transition: all 0.3s ease-in-out;
+  transition: opacity 0.1s ease-in-out;
 
   &.hidden {
     visibility: hidden;

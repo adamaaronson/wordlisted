@@ -30,6 +30,10 @@ $medium-width: 740px;
   box-sizing: border-box;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 html,
 body,
 #root,
@@ -42,6 +46,10 @@ body {
   color: $light-gray;
   background-color: $black;
   border-top: 15px solid $orange;
+}
+
+body:has(.search-mode-modal) {
+  overflow: hidden;
 }
 
 .content {
@@ -106,7 +114,7 @@ a,
   transition: 0.5s background-color;
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
 
-  & > * {
+  &>* {
     color: $black !important;
   }
 

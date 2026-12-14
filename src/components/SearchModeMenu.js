@@ -1,56 +1,48 @@
-import React, { Component } from 'react';
-import searchModes from '../js/searchmodes.js';
-import Select from 'react-select';
+import React, { useState } from 'react';
 import '../css/SearchModeMenu.scss';
+import SearchModeModal from './SearchModeModal.js';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBars } from '@fortawesome/free-solid-svg-icons';
 
-const SingleValue = (props) => {
+export default function SearchModeMenu(props) {
+  const { onSearchModeChange, searchMode } = props;
+  const [showingModal, setShowingModal] = useState(false);
+
   return (
-    <div className="search-single-value">
-      <div className="search-mode-name">{props.data.label}</div>
+    <div className="search-mode-wrapper">
+      <button
+        className="search-mode-button"
+        onClick={() => {
+          setShowingModal(true);
+        }}
+      >
+        <div className="search-mode-header">
+          <div className="search-mode-name">{searchMode.label}</div>
+          <div className="chevron-down">
+            <FontAwesomeIcon icon={faBars}></FontAwesomeIcon>
+          </div>
+        </div>
+
+        <div
+          className="search-mode-description"
+          dangerouslySetInnerHTML={{ __html: searchMode.desc }}
+        ></div>
+      </button>
+
       <div
-        className="search-mode-description"
-        dangerouslySetInnerHTML={{ __html: props.data.desc }}
-      ></div>
+        className={`modal-wrapper test-wrapper modal-closer ${
+          showingModal ? '' : ' hidden'
+        }`}
+        onClick={() => setShowingModal(false)}
+      >
+        {showingModal && (
+          <SearchModeModal
+            onSearchModeChange={onSearchModeChange}
+            searchMode={searchMode}
+            setShowingModal={setShowingModal}
+          />
+        )}
+      </div>
     </div>
   );
-};
-
-export default class SearchModeMenu extends Component {
-  constructor(props) {
-    super(props);
-    this.state = { value: '' };
-
-    this.handleChange = this.handleChange.bind(this);
-  }
-
-  handleChange(option) {
-    this.props.onSearchModeChange(option);
-  }
-
-  render() {
-    return (
-      <div className="search-mode-wrapper">
-        <Select
-          options={searchModes}
-          defaultValue={searchModes[0].options[0]}
-          className="react-select"
-          classNamePrefix="react-select"
-          onChange={this.handleChange}
-          isSearchable={false}
-          components={{ SingleValue }}
-          menuShouldScrollIntoView={false}
-          theme={(theme) => ({
-            ...theme,
-            colors: {
-              ...theme.colors,
-              primary: '#585c5d',
-              primary25: '#585c5d',
-              primary50: '#585c5d',
-              primary75: '#585c5d',
-            },
-          })}
-        />
-      </div>
-    );
-  }
 }
