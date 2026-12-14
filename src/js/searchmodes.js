@@ -403,7 +403,7 @@ const searchModes = [
       {
         value: 'monovocs',
         label: 'Monovocs',
-        desc: 'Words containing only one type of vowel, e.g. RELENTLESSNESS',
+        desc: 'Words containing only one distinct vowel, e.g. RELENTLESSNESS',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isMonovoc(x),
