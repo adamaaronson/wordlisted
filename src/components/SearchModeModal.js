@@ -12,6 +12,10 @@ export default function SearchModeModal(props) {
   const { onSearchModeChange, setShowingModal } = props;
   const [searchModeFilter, setSearchModeFilter] = useState('');
 
+  const isDesktop =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(pointer: fine)').matches;
+
   const visibleSearchModes = searchModes
     .map((searchModeCategory) => ({
       ...searchModeCategory,
@@ -28,7 +32,7 @@ export default function SearchModeModal(props) {
       <div className="search-mode-search-bar">
         <FontAwesomeIcon icon={faSearch} />
         <input
-          autoFocus
+          autoFocus={isDesktop}
           onChange={(e) => setSearchModeFilter(e.target.value)}
         />
       </div>
