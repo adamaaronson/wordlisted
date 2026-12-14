@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import searchModes from '../js/searchmodes.js';
 
@@ -9,8 +9,9 @@ import { faSearch } from '@fortawesome/free-solid-svg-icons';
 import Wordplay from '../js/wordplay.js';
 
 export default function SearchModeModal(props) {
-  const { onSearchModeChange, setShowingModal } = props;
+  const { onSearchModeChange, searchMode, setShowingModal } = props;
   const [searchModeFilter, setSearchModeFilter] = useState('');
+  const selectedSearchModeRef = useRef(null);
 
   const isDesktop =
     typeof window !== 'undefined' &&
@@ -32,6 +33,13 @@ export default function SearchModeModal(props) {
     setShowingModal(false);
   };
 
+  useEffect(() => {
+    selectedSearchModeRef.current?.scrollIntoView({
+      behavior: 'instant',
+      block: 'center',
+    });
+  }, [searchMode]);
+
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       if (
@@ -45,32 +53,41 @@ export default function SearchModeModal(props) {
 
   return (
     <div className="search-mode-modal" onClick={(e) => e.stopPropagation()}>
-      <div className="search-mode-search-bar">
-        <FontAwesomeIcon icon={faSearch} />
-        <input
-          autoFocus={isDesktop}
-          onKeyDown={handleKeyDown}
-          onChange={(e) => setSearchModeFilter(e.target.value)}
-        />
-      </div>
-      {visibleSearchModes.map((searchModeCategory) => (
-        <div key={searchModeCategory.label} className="search-mode-category">
-          <div className="search-mode-category-label">
-            {searchModeCategory.label}
-          </div>
-          {searchModeCategory.options.map((option) => (
-            <button
-              key={option.value}
-              className="search-mode"
-              onClick={() => {
-                selectSearchMode(option);
-              }}
-            >
-              {option.label}
-            </button>
-          ))}
+      <div className="search-mode-search-bar-background">
+        <div className="search-mode-search-bar">
+          <FontAwesomeIcon icon={faSearch} />
+          <input
+            autoFocus={isDesktop}
+            onKeyDown={handleKeyDown}
+            onChange={(e) => setSearchModeFilter(e.target.value)}
+          />
         </div>
-      ))}
+      </div>
+      <div className="search-mode-categories">
+        {visibleSearchModes.map((searchModeCategory) => (
+          <div key={searchModeCategory.label} className="search-mode-category">
+            <div className="search-mode-category-label">
+              {searchModeCategory.label}
+            </div>
+            {searchModeCategory.options.map((option) => (
+              <button
+                key={option.value}
+                ref={
+                  option.value === searchMode.value
+                    ? selectedSearchModeRef
+                    : null
+                }
+                className={`search-mode ${option.value === searchMode.value ? 'selected' : ''}`}
+                onClick={() => {
+                  selectSearchMode(option);
+                }}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

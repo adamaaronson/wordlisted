@@ -8,10 +8,15 @@
     max-width: 400px;
     margin: $spacer;
     overflow-y: auto;
-    padding-block: 25px;
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
+}
+
+.search-mode-search-bar-background {
+    top: 0;
+    position: sticky;
+    padding-top: 25px;
+    margin-bottom: 25px;
+    background: $dark-gray;
+    z-index: 1000;
 }
 
 .search-mode-search-bar {
@@ -31,6 +36,14 @@
         width: calc(100% - 2em);
         font-size: 16px;
     }
+}
+
+.search-mode-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 999;
+    padding-bottom: 25px;
 }
 
 .search-mode-category-label {
@@ -54,7 +67,13 @@
     padding-inline: 25px;
     cursor: pointer;
 
-    &:hover {
+    &.selected {
         background-color: $medium-gray;
     }
+
+    &:hover {
+        background-color: $decent-gray;
+    }
+
+
 }
