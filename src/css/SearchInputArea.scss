@@ -44,7 +44,7 @@
 }
 
 .error-message {
-  & > * {
+  &>* {
     color: $error-color;
     text-align: center;
   }
