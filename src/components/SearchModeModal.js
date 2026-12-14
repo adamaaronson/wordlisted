@@ -27,12 +27,29 @@ export default function SearchModeModal(props) {
     }))
     .filter((searchModeCategory) => searchModeCategory.options.length > 0);
 
+  const selectSearchMode = (mode) => {
+    onSearchModeChange(mode);
+    setShowingModal(false);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      if (
+        visibleSearchModes.length > 0 &&
+        visibleSearchModes[0].options.length > 0
+      ) {
+        selectSearchMode(visibleSearchModes[0].options[0]);
+      }
+    }
+  };
+
   return (
     <div className="search-mode-modal" onClick={(e) => e.stopPropagation()}>
       <div className="search-mode-search-bar">
         <FontAwesomeIcon icon={faSearch} />
         <input
           autoFocus={isDesktop}
+          onKeyDown={handleKeyDown}
           onChange={(e) => setSearchModeFilter(e.target.value)}
         />
       </div>
@@ -46,8 +63,7 @@ export default function SearchModeModal(props) {
               key={option.value}
               className="search-mode"
               onClick={() => {
-                onSearchModeChange(option);
-                setShowingModal(false);
+                selectSearchMode(option);
               }}
             >
               {option.label}
