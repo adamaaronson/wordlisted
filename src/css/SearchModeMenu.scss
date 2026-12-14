@@ -60,4 +60,8 @@
   font-size: 28px;
   margin-top: -2px;
   color: $black;
+
+  @media (max-width: $mobile-width) {
+    font-size: 20px;
+  }
 }
