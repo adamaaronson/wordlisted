@@ -11,11 +11,11 @@ import db from './db.js';
 import Wordlist from '../js/wordlist.js';
 import englishDictionary from '../json/enable1.json';
 import searchModes from '../js/searchmodes.js';
-import searchTypes from '../js/searchtypes.js';
 import sorts from '../js/resultsorts.js';
 import WordlistList from './WordlistList';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
+import getResults from './getResults.js';
 
 const DICTIONARY_NAME = 'English dictionary';
 const DEBUG = false;
@@ -129,39 +129,12 @@ export default class SearchArea extends Component {
 
   generateResults(functionInputs) {
     var results = [];
-    var searchMode = this.state.searchMode;
     try {
-      switch (searchMode.type) {
-        case searchTypes.SINGLE:
-          results = this.state.wordlist
-            .getWords(searchMode.func(...functionInputs))
-            .map((x) => [x]);
-          break;
-        case searchTypes.PAIRS:
-          results = this.state.wordlist
-            .getPairs(searchMode.func(...functionInputs))
-            .map((pair) => [pair.word1, pair.word2]);
-          break;
-        case searchTypes.MULTIPAIRS:
-          results = this.state.wordlist
-            .getMultipairs(searchMode.func(...functionInputs))
-            .map((pair) => [pair.word1, pair.word2]);
-          break;
-        case searchTypes.MAPPAIRS:
-          results = this.state.wordlist
-            .getMappairs(searchMode.func(...functionInputs), searchMode.mapFunc)
-            .map((pair) => [pair.word1, pair.word2]);
-          break;
-        case searchTypes.WITHSET:
-          results = this.state.wordlist
-            .getWordsWithSet(
-              searchMode.func(...functionInputs, this.state.wordlist.set),
-            )
-            .map((x) => [x]);
-          break;
-        default:
-          break;
-      }
+      results = getResults(
+        this.state.wordlist,
+        this.state.searchMode,
+        functionInputs,
+      );
     } catch (err) {
       // erroneous input, raise error!
       this.setState({
@@ -381,6 +354,7 @@ export default class SearchArea extends Component {
           ></div>
 
           <SearchModeMenu
+            wordlist={this.state.wordlist}
             onSearchModeChange={this.handleSearchModeChange}
             searchMode={this.state.searchMode}
           />

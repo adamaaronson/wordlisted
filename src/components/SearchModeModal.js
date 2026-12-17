@@ -7,9 +7,10 @@ import '../css/InfoModal.scss';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch } from '@fortawesome/free-solid-svg-icons';
 import Wordplay from '../js/wordplay.js';
+import getResults from './getResults.js';
 
 export default function SearchModeModal(props) {
-  const { onSearchModeChange, searchMode, setShowingModal } = props;
+  const { wordlist, onSearchModeChange, searchMode, setShowingModal } = props;
   const [searchModeFilter, setSearchModeFilter] = useState('');
   const selectedSearchModeRef = useRef(null);
 
@@ -83,6 +84,11 @@ export default function SearchModeModal(props) {
                 }}
               >
                 {option.label}
+                {option.fields.length === 0 && wordlist.list.length < 10000 && (
+                  <span className="search-mode-results-count">
+                    {getResults(wordlist, option, []).length}
+                  </span>
+                )}
               </button>
             ))}
           </div>

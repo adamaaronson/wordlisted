@@ -1,4 +1,4 @@
-@import "App.scss";
+@import 'App.scss';
 
 .option-description {
   color: $dark-gray;
@@ -64,4 +64,12 @@
   @media (max-width: $mobile-width) {
     font-size: 20px;
   }
+}
+
+.search-mode-results-count {
+  color: $light-gray;
+  font-size: 14px;
+  font-weight: normal;
+  margin-left: 0.5em;
+  vertical-align: middle;
 }

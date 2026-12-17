@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars } from '@fortawesome/free-solid-svg-icons';
 
 export default function SearchModeMenu(props) {
-  const { onSearchModeChange, searchMode } = props;
+  const { wordlist, onSearchModeChange, searchMode } = props;
   const [showingModal, setShowingModal] = useState(false);
 
   return (
@@ -37,6 +37,7 @@ export default function SearchModeMenu(props) {
       >
         {showingModal && (
           <SearchModeModal
+            wordlist={wordlist}
             onSearchModeChange={onSearchModeChange}
             searchMode={searchMode}
             setShowingModal={setShowingModal}
