@@ -409,6 +409,15 @@ const searchModes = [
         func: () => (x) => Wordplay.isMonovoc(x),
       },
       {
+        value: 'alternating-vowels',
+        label: 'Alternating vowels',
+        desc: 'Words that alternate between consonants and vowels, e.g. OVERIMAGINATIVE',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.matchesRegex(x, /^[aeiouy]?([^aeiou][aeiouy])*[^aeiou]?$/),
+      },
+      {
         value: 'repeaters',
         label: 'Repeaters',
         desc: 'Words whose left and right halves are identical, e.g. HOTSHOTS',
@@ -457,23 +466,6 @@ const searchModes = [
         func: () => (x) => Wordplay.isAlphabetical(Wordplay.reverse(x)),
       },
       {
-        value: 'alternating-vowels',
-        label: 'Alternating vowels',
-        desc: 'Words that alternate between consonants and vowels, e.g. OVERIMAGINATIVE',
-        fields: [],
-        type: searchTypes.SINGLE,
-        func: () => (x) =>
-          Wordplay.matchesRegex(x, /^[aeiouy]?([^aeiou][aeiouy])*[^aeiou]?$/),
-      },
-      {
-        value: 'alphabet-circle',
-        label: 'Alphabet circle',
-        desc: 'Words that can be written on an alphabet circle without intersecting, e.g. BEGLAMOURS',
-        fields: [],
-        type: searchTypes.SINGLE,
-        func: () => (x) => Wordplay.canBeWrittenOnAlphabetCircle(x),
-      },
-      {
         value: 'alphabet-hill',
         label: 'Alphabet hill',
         desc: 'Words whose letters ascend alphabetically and then descend, e.g. ADJOURNED',
@@ -513,6 +505,14 @@ const searchModes = [
         type: searchTypes.SINGLE,
         func: () => (x) =>
           Wordplay.isAlphabeticallyOutward(Wordplay.reverse(x)),
+      },
+      {
+        value: 'alphabet-circle',
+        label: 'Alphabet circle',
+        desc: 'Words that can be written on an alphabet circle without intersecting, e.g. BEGLAMOURS',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.canBeWrittenOnAlphabetCircle(x),
       },
     ],
   },
