@@ -616,6 +616,14 @@ const searchModes = [
         func: () => (x) => Wordplay.usesLettersFrom(x, 'AEILNORSTU'),
       },
       {
+        value: 'hawaiian-alphabet',
+        label: 'Hawaiian alphabet',
+        desc: 'Words spelled with AEHIKLMNOPUW, the Hawaiian alphabet, e.g. EPIPHENOMENON',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'AEHIKLMNOPUW'),
+      },
+      {
         value: 'nyc-subway-lines',
         label: 'NYC subway lines',
         desc: 'Words spelled with ABCDEFGJLMNQRSWZ, the NYC subway line letters, e.g. DEFENSELESSNESSES',
