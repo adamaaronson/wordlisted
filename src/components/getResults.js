@@ -22,5 +22,7 @@ export default function getResults(wordlist, searchMode, functionInputs) {
       return wordlist
         .getWordsWithSet(searchMode.func(...functionInputs, wordlist.set))
         .map((x) => [x]);
+    default:
+      return [];
   }
 }
