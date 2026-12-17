@@ -435,7 +435,7 @@ const searchModes = [
       {
         value: 'triangular',
         label: 'Triangular',
-        desc: 'Words whose letters can be arranged in a triangle with same-letter rows, e.g. REMEMBERER',
+        desc: 'Words whose letter frequencies form a sequence from 1 to n, e.g. REMEMBERER',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isTriangular(x),
