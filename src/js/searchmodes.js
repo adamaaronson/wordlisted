@@ -474,6 +474,22 @@ const searchModes = [
         func: () => (x) => Wordplay.canBeWrittenOnAlphabetCircle(x),
       },
       {
+        value: 'alphabet-hill',
+        label: 'Alphabet hill',
+        desc: 'Words whose letters ascend alphabetically and then descend, e.g. ADJOURNED',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isAlphabetHill(x),
+      },
+      {
+        value: 'alphabet-valley',
+        label: 'Alphabet valley',
+        desc: 'Words whose letters descend alphabetically and then ascend, e.g. PECCADILLOS',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isAlphabetHill(x, true),
+      },
+      {
         value: 'alphabet-zigzag',
         label: 'Alphabet zigzag',
         desc: 'Words whose letters alternate between moving earlier and later in the alphabet, e.g. DECRIMINALIZATIONS',

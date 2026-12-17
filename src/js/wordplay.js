@@ -598,4 +598,18 @@ export default class Wordplay {
     }
     return true;
   }
+
+  static isAlphabetHill(word, valley = false) {
+    let turned = false;
+    for (let i = 1; i < word.length; i++) {
+      const rises = word[i] > word[i - 1];
+      const falls = word[i] < word[i - 1];
+      const firstLeg = valley ? falls : rises;
+      const secondLeg = valley ? rises : falls;
+
+      if (secondLeg) turned = true;
+      if (firstLeg && turned) return false;
+    }
+    return true;
+  }
 }
