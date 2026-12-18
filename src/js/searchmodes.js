@@ -571,6 +571,22 @@ const searchModes = [
           Wordplay.isAlphabeticallyOutward(Wordplay.reverse(x)),
       },
       {
+        value: 'alphabetically-adjacent',
+        label: 'Alphabetically adjacent',
+        desc: 'Words whose letters form an adjacent chunk in the alphabet, e.g. TUSSURS',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isAlphabetChunk(x),
+      },
+      {
+        value: 'alphabetically-nonadjacent',
+        label: 'Alphabetically nonadjacent',
+        desc: 'Words whose letters are all distinct and nonadjacent in the alphabet, e.g. KERYGMATIC',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isAlphabeticallyNonadjacent(x),
+      },
+      {
         value: 'alphabet-circle',
         label: 'Alphabet circle',
         desc: 'Words that can be written on an alphabet circle without intersecting, e.g. BEGLAMOURS',

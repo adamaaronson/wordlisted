@@ -627,4 +627,32 @@ export default class Wordplay {
 
     return nums.map((num) => String.fromCharCode(num)).join('');
   }
+
+  static isAlphabetChunk(word) {
+    const charCodes = [
+      ...new Set(Array.from(word, (char) => char.charCodeAt(0))),
+    ].sort();
+    for (let i = 0; i < charCodes.length - 1; i++) {
+      if (charCodes[i + 1] !== charCodes[i] + 1) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  static isAlphabeticallyNonadjacent(word) {
+    if (!this.isIsogram(word)) {
+      return false;
+    }
+
+    const charCodes = [
+      ...new Set(Array.from(word, (char) => char.charCodeAt(0))),
+    ].sort();
+    for (let i = 0; i < charCodes.length - 1; i++) {
+      if (charCodes[i + 1] - charCodes[i] === 1) {
+        return false;
+      }
+    }
+    return true;
+  }
 }
