@@ -16,6 +16,7 @@ import WordlistList from './WordlistList';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 import getResults from './getResults.js';
+import searchTypes from '../js/searchtypes.js';
 
 const DICTIONARY_NAME = 'English dictionary';
 const DEBUG = false;
@@ -263,29 +264,31 @@ export default class SearchArea extends Component {
       } else if (sortOrder === sorts.ABC) {
         newResults.sort((a, b) => a[0].localeCompare(b[0]));
       } else if (sortOrder === sorts.LENGTH) {
-        for (let i = newResults[0].length - 1; i >= 0; i--) {
-          newResults.sort((a, b) => b[i].length - a[i].length);
-        }
-      } else if (sortOrder === sorts.SCORE) {
-        newResults.sort(
-          (a, b) =>
-            b.reduce(
-              (c, d) =>
-                c +
-                (oldState.wordlist.scores[d] === undefined
-                  ? 0
-                  : oldState.wordlist.scores[d]),
-              0,
-            ) -
-            a.reduce(
-              (c, d) =>
-                c +
-                (oldState.wordlist.scores[d] === undefined
-                  ? 0
-                  : oldState.wordlist.scores[d]),
-              0,
-            ),
+        const maxCount = newResults.reduce(
+          (m, row) => Math.max(m, row.length),
+          0,
         );
+        newResults.sort((a, b) => {
+          for (let i = 0; i < maxCount; i++) {
+            const diff = (b[i]?.length ?? 0) - (a[i]?.length ?? 0);
+            if (diff !== 0) return diff;
+          }
+          return 0;
+        });
+      } else if (sortOrder === sorts.SCORE) {
+        const maxCount = newResults.reduce(
+          (m, row) => Math.max(m, row.length),
+          0,
+        );
+        newResults.sort((a, b) => {
+          for (let i = 0; i < maxCount; i++) {
+            const diff =
+              (oldState.wordlist.scores[b[i]] ?? 0) -
+              (oldState.wordlist.scores[a[i]] ?? 0);
+            if (diff !== 0) return diff;
+          }
+          return 0;
+        });
       }
 
       return {
@@ -389,6 +392,11 @@ export default class SearchArea extends Component {
               sortReverse={this.state.sortReverse}
               setSortOrder={this.sortResults}
               searchMode={this.state.resultsSearchMode}
+              maxResults={
+                this.state.resultsSearchMode.type === searchTypes.SETS
+                  ? 100
+                  : 1000
+              }
             />
           </div>
         )}

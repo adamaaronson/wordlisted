@@ -150,4 +150,26 @@ export default class Wordlist {
   getWordsWithSet(func) {
     return this.list.filter((word) => func(word, this.set));
   }
+
+  // returns sets of words in the wordlist such that func(word) is the same for
+  // each word in the set
+  getSets(func) {
+    const map = new Map();
+    for (const word of this.list) {
+      const mapWord = func(word);
+      if (map.has(mapWord)) {
+        map.get(mapWord).push(word);
+      } else {
+        map.set(mapWord, [word]);
+      }
+    }
+    return [
+      ...map
+        .values()
+        .filter((set) => set.length > 1)
+        .map((set) =>
+          set.toSorted((a, b) => a.length - b.length || a.localeCompare(b)),
+        ),
+    ];
+  }
 }

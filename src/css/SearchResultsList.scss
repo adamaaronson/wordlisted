@@ -1,4 +1,4 @@
-@import "App.scss";
+@import 'App.scss';
 
 .sort-results-button > :last-child {
   margin-left: 4px;
@@ -50,6 +50,16 @@ $table-padding: 8px;
 
 .pair-divider {
   color: $light-gray;
+}
+
+.results-set {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.results-set-score {
+  align-items: flex-end;
 }
 
 .results-length,

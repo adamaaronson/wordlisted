@@ -3,6 +3,7 @@ import '../css/SearchResultsList.scss';
 import sorts from '../js/resultsorts.js';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons';
+import searchTypes from '../js/searchtypes.js';
 
 const rgb = function (r, g, b) {
   return { r: r, g: g, b: b };
@@ -37,7 +38,7 @@ export default class SearchResultsList extends Component {
 
   updateSort(sortOrder) {
     this.props.setSortOrder(
-      this.props.sortOrder === sortOrder ? sorts.REVERSE : sortOrder
+      this.props.sortOrder === sortOrder ? sorts.REVERSE : sortOrder,
     );
   }
 
@@ -71,7 +72,7 @@ export default class SearchResultsList extends Component {
       lowValue,
       highValue,
       allColors[lowIndex],
-      allColors[lowIndex + 1]
+      allColors[lowIndex + 1],
     );
   }
 
@@ -97,7 +98,7 @@ export default class SearchResultsList extends Component {
       100,
       rgb(235, 84, 189),
       rgb(57, 175, 10),
-      rgb(48, 155, 215)
+      rgb(48, 155, 215),
     );
 
     return {
@@ -115,7 +116,7 @@ export default class SearchResultsList extends Component {
       21,
       rgb(48, 155, 215),
       rgb(228, 163, 23),
-      rgb(235, 84, 189)
+      rgb(235, 84, 189),
     );
 
     return {
@@ -125,7 +126,7 @@ export default class SearchResultsList extends Component {
 
   render() {
     let showScores = !this.props.results.every((result) =>
-      result.every((word) => this.props.wordlist.scores[word] === undefined)
+      result.every((word) => this.props.wordlist.scores[word] === undefined),
     );
 
     let resultsStyle = {
@@ -200,7 +201,7 @@ export default class SearchResultsList extends Component {
         {this.props.results
           .slice(
             this.props.firstIndex,
-            this.props.firstIndex + this.props.maxResults
+            this.props.firstIndex + this.props.maxResults,
           )
           .map((x, index) => (
             <React.Fragment key={index}>
@@ -215,7 +216,15 @@ export default class SearchResultsList extends Component {
                 className={'results-word' + (index % 2 ? ' even-result' : '')}
                 key={index}
               >
-                {x.length === 1 ? (
+                {this.props.searchMode.type === searchTypes.SETS ? (
+                  <div className="results-set">
+                    {x.map((value) => (
+                      <div className="results-set-result" key={value}>
+                        {value}
+                      </div>
+                    ))}
+                  </div>
+                ) : x.length === 1 ? (
                   <span>{x[0]}</span>
                 ) : (
                   <span>
@@ -234,7 +243,17 @@ export default class SearchResultsList extends Component {
                 key={index + 'len'}
               >
                 <span className="results-length-text">
-                  ({x.map((word) => word.length).join(' / ')})
+                  {this.props.searchMode.type === searchTypes.SETS ? (
+                    <div className="results-set">
+                      {x.map((value) => (
+                        <div className="results-set-result" key={value}>
+                          {value.length}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    x.map((word) => word.length).join(' / ')
+                  )}
                 </span>
               </div>
 
@@ -247,20 +266,38 @@ export default class SearchResultsList extends Component {
                   }
                   key={index + 'score'}
                 >
-                  <div
-                    className="results-score-bubble"
-                    style={this.getScoreBackground(x)}
-                  >
-                    <span className="results-score-text">
-                      {x
-                        .map((word) =>
-                          this.props.wordlist.scores[word] === undefined
-                            ? '—'
-                            : this.props.wordlist.scores[word]
-                        )
-                        .join(' / ')}
-                    </span>
-                  </div>
+                  {this.props.searchMode.type === searchTypes.SETS ? (
+                    <div className="results-set results-set-score">
+                      {x.map((value) => (
+                        <div
+                          className="results-score-bubble"
+                          key={value}
+                          style={this.getScoreBackground([value])}
+                        >
+                          <span className="results-score-text">
+                            {this.props.wordlist.scores[value] === undefined
+                              ? '—'
+                              : this.props.wordlist.scores[value]}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div
+                      className="results-score-bubble"
+                      style={this.getScoreBackground(x)}
+                    >
+                      <span className="results-score-text">
+                        {x
+                          .map((word) =>
+                            this.props.wordlist.scores[word] === undefined
+                              ? '—'
+                              : this.props.wordlist.scores[word],
+                          )
+                          .join(' / ')}
+                      </span>
+                    </div>
+                  )}
                 </div>
               )}
             </React.Fragment>

@@ -3,8 +3,6 @@ import '../css/SearchResults.scss';
 import SearchResultsList from './SearchResultsList';
 import SearchResultsNavigator from './SearchResultsNavigator';
 
-const MAX_RESULTS = 1000;
-
 export default class SearchResults extends Component {
   constructor(props) {
     super(props);
@@ -43,7 +41,7 @@ export default class SearchResults extends Component {
 
   showPrevResults(shouldJump) {
     this.setState({
-      firstIndex: this.state.firstIndex - MAX_RESULTS,
+      firstIndex: this.state.firstIndex - this.props.maxResults,
     });
 
     if (shouldJump) {
@@ -53,7 +51,7 @@ export default class SearchResults extends Component {
 
   showNextResults(shouldJump) {
     this.setState({
-      firstIndex: this.state.firstIndex + MAX_RESULTS,
+      firstIndex: this.state.firstIndex + this.props.maxResults,
     });
 
     if (shouldJump) {
@@ -75,13 +73,13 @@ export default class SearchResults extends Component {
                   word +
                   (this.props.wordlist.scores[word] !== undefined
                     ? ';' + this.props.wordlist.scores[word]
-                    : '')
+                    : ''),
               )
-              .join(', ')
+              .join(', '),
           )
           .join('\n'),
       ],
-      { type: 'text/plain' }
+      { type: 'text/plain' },
     );
 
     element.href = URL.createObjectURL(file);
@@ -100,10 +98,10 @@ export default class SearchResults extends Component {
               <div className="results-count-number">
                 {this.props.results.length}
               </div>
-              {this.props.results.length > MAX_RESULTS && (
+              {this.props.results.length > this.props.maxResults && (
                 <SearchResultsNavigator
                   numResults={this.props.results.length}
-                  maxResults={MAX_RESULTS}
+                  maxResults={this.props.maxResults}
                   firstIndex={this.state.firstIndex}
                   showPrevResults={this.showPrevResults}
                   showNextResults={this.showNextResults}
@@ -139,15 +137,16 @@ export default class SearchResults extends Component {
               setSortOrder={this.props.setSortOrder}
               results={this.props.results}
               firstIndex={this.state.firstIndex}
-              maxResults={MAX_RESULTS}
+              maxResults={this.props.maxResults}
               wordlist={this.props.wordlist}
+              searchMode={this.props.searchMode}
             />
 
             <div className="below-results">
-              {this.props.results.length > MAX_RESULTS && (
+              {this.props.results.length > this.props.maxResults && (
                 <SearchResultsNavigator
                   numResults={this.props.results.length}
-                  maxResults={MAX_RESULTS}
+                  maxResults={this.props.maxResults}
                   firstIndex={this.state.firstIndex}
                   showPrevResults={this.showPrevResults}
                   showNextResults={this.showNextResults}

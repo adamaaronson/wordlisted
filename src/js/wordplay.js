@@ -16,14 +16,7 @@ export default class Wordplay {
 
   // returns letter bank
   static getLetterBank(word) {
-    word = this.sort(word);
-    for (var i = 1; i < word.length; i++) {
-      if (word[i] === word[i - 1]) {
-        word = word.substring(0, i) + word.substring(i + 1, word.length);
-        i--;
-      }
-    }
-    return word;
+    return [...new Set(word)].sort().join('');
   }
 
   // returns whether word1 and word2 are anagrams
