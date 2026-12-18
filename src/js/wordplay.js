@@ -701,4 +701,22 @@ export default class Wordplay {
       return score + (char.charCodeAt(0) - 64);
     }, 0);
   }
+
+  static populationStandardDeviation(arr) {
+    const n = arr.length;
+    const mean = arr.reduce((sum, val) => sum + val, 0) / n;
+    const sumOfSquaredDiffs = arr.reduce(
+      (sum, val) => sum + (val - mean) ** 2,
+      0,
+    );
+
+    return Math.sqrt(sumOfSquaredDiffs / n);
+  }
+
+  static getAlphabetStandardDeviation(word) {
+    return this.populationStandardDeviation(
+      Array.from(word, (char) => char.charCodeAt(0)),
+      true,
+    );
+  }
 }

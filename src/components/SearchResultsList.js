@@ -293,7 +293,12 @@ export default class SearchResultsList extends Component {
                   {this.props.searchMode
                     .func()(x[0])
                     .toFixed(
-                      this.props.searchMode.value.includes('average') ? 3 : 0,
+                      this.props.searchMode.value.includes('average') ||
+                        this.props.searchMode.value.includes(
+                          'standard-deviation',
+                        )
+                        ? 3
+                        : 0,
                     )}
                 </div>
               )}

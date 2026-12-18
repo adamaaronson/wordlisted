@@ -839,6 +839,14 @@ const searchModes = [
         type: searchTypes.METRIC,
         func: () => (x) => Wordplay.getWordScore(x) / x.length,
       },
+      {
+        value: 'alphabet-standard-deviation',
+        label: 'Alphabet standard deviation',
+        desc: "Each word's standard deviation of letter position in the alphabet, e.g. TUTU is 0.5",
+        fields: [],
+        type: searchTypes.METRIC,
+        func: () => (x) => Wordplay.getAlphabetStandardDeviation(x),
+      },
     ],
   },
   {
