@@ -334,12 +334,20 @@ const searchModes = [
         func: () => (x) => Wordplay.getLetterBank(x),
       },
       {
-        value: 'caesar-cipher-sets',
-        label: 'Caesar cipher sets',
-        desc: 'Sets of words that translate to each other by shifting their letters by a uniform number of positions in the alphabet, e.g. FLAP, SYNC, YETI',
+        value: 'consonantcy-sets',
+        label: 'Consonantcy sets',
+        desc: 'Sets of words that share the same consonants in the same order, e.g. SNORT, SENORITA, SONORITY, SENIORITY',
         fields: [],
         type: searchTypes.SETS,
-        func: () => (x) => Wordplay.caesarNormalize(x),
+        func: () => (x) => Wordplay.removeVowels(x),
+      },
+      {
+        value: 'vowelcy-sets',
+        label: 'Vowelcy sets',
+        desc: 'Sets of words that share the same vowels in the same order, e.g. CONTIGUOUS, CONTINUOUS, CONSPICUOUS, PROMISCUOUS',
+        fields: [],
+        type: searchTypes.SETS,
+        func: () => (x) => Wordplay.removeConsonants(x),
       },
       {
         value: 'cryptogram-sets',
@@ -351,6 +359,14 @@ const searchModes = [
           Wordplay.isIsogram(x)
             ? 'z' + x
             : Wordplay.getCryptogramForm(x).join(''),
+      },
+      {
+        value: 'caesar-cipher-sets',
+        label: 'Caesar cipher sets',
+        desc: 'Sets of words that translate to each other by shifting their letters by a uniform number of positions in the alphabet, e.g. FLAP, SYNC, YETI',
+        fields: [],
+        type: searchTypes.SETS,
+        func: () => (x) => Wordplay.caesarNormalize(x),
       },
     ],
   },
