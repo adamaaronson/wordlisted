@@ -87,7 +87,8 @@ export default function SearchModeModal(props) {
                 {option.label}
                 {option.fields.length === 0 &&
                   wordlist.list.length < 10000 &&
-                  option.type !== searchTypes.METRIC && (
+                  option.type !== searchTypes.METRIC &&
+                  option.type !== searchTypes.MULTIPAIRS && (
                     <span className="search-mode-results-count">
                       {getResults(wordlist, option, []).length}
                     </span>

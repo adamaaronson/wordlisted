@@ -265,20 +265,20 @@ const searchModes = [
           x.endsWith('S') && !x.endsWith('SS') ? '' : x.slice(0, x.length - 1),
       },
       {
-        value: 'contains',
-        label: 'Contains',
-        desc: 'Pairs of words where one word contains the other, e.g. HOMEOWNER → MEOW',
-        fields: [],
-        type: searchTypes.MULTIPAIRS,
-        func: () => (x) => Wordplay.getSubstrings(x),
-      },
-      {
         value: 'sidesplitting',
         label: 'Side splitting',
         desc: 'Pairs of words formed by removing the first and last letter, e.g. SLOBBIEST → LOBBIES',
         fields: [],
         type: searchTypes.PAIRS,
         func: () => (x) => x.slice(1, x.length - 1),
+      },
+      {
+        value: 'contains',
+        label: 'Contains',
+        desc: 'Pairs of words where one word contains the other, e.g. HOMEOWNER → MEOW',
+        fields: [],
+        type: searchTypes.MULTIPAIRS,
+        func: () => (x) => Wordplay.getSubstrings(x),
       },
       {
         value: 'letter-swap',
@@ -713,6 +713,22 @@ const searchModes = [
           Wordplay.usesLettersFrom(x, 'QWERTYUIOP') ||
           Wordplay.usesLettersFrom(x, 'ASDFGHJKL') ||
           Wordplay.usesLettersFrom(x, 'ZXCVBNM'),
+      },
+      {
+        value: 'qwerty-left-hand',
+        label: 'QWERTY left hand',
+        desc: 'Words spelled with QWERTASDFGZXCVB, the left-handed keys on a QWERTY keyboard, e.g. SWEATERDRESSES',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'QWERTASDFGZXCVB'),
+      },
+      {
+        value: 'qwerty-right-hand',
+        label: 'QWERTY right hand',
+        desc: 'Words spelled with YUIOPHJKLNM, the right-handed keys on a QWERTY keyboard, e.g. HYPOLIMNION',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'YUIOPHJKLNM'),
       },
       {
         value: 'hawaiian-alphabet',
