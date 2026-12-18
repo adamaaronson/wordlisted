@@ -289,6 +289,8 @@ export default class SearchArea extends Component {
           }
           return 0;
         });
+      } else if (sortOrder === sorts.COUNT) {
+        newResults.sort((a, b) => b.length - a.length);
       }
 
       return {

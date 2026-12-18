@@ -312,7 +312,7 @@ const searchModes = [
       {
         value: 'anagram-sets',
         label: 'Anagram sets',
-        desc: 'Sets of words that are anagrams of each other, e.g. BRAZE and ZEBRA',
+        desc: 'Sets of words that are anagrams of each other, e.g. ALLERGY, GALLERY, LARGELY, REGALLY',
         fields: [],
         type: searchTypes.SETS,
         func: () => (x) => Wordplay.sort(x),
@@ -320,7 +320,7 @@ const searchModes = [
       {
         value: 'letter-bank-sets',
         label: 'Letter bank sets',
-        desc: 'Sets of words that share the same set of letters, ignoring repeats, e.g. SLATE and TESSELLATES',
+        desc: 'Sets of words that share the same set of letters, ignoring repeats, e.g. BAN, NAB, BANANA',
         fields: [],
         type: searchTypes.SETS,
         func: () => (x) => Wordplay.getLetterBank(x),

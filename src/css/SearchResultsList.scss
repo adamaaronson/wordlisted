@@ -26,12 +26,14 @@ $table-padding: 8px;
 }
 
 .results-number,
+.results-set-count,
 .results-word,
 .results-length {
   font-size: 18px;
 }
 
-.results-number {
+.results-number,
+.results-set-count {
   text-align: right;
   padding-right: $table-padding;
   padding-left: $table-padding;
@@ -75,7 +77,8 @@ $table-padding: 8px;
   text-align: right;
 }
 
-.results-length-text {
+.results-length-text,
+.results-set-count {
   color: $white;
   font-weight: bold;
 }

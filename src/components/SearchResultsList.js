@@ -129,8 +129,10 @@ export default class SearchResultsList extends Component {
       result.every((word) => this.props.wordlist.scores[word] === undefined),
     );
 
+    let isSets = this.props.searchMode.type === searchTypes.SETS;
+
     let resultsStyle = {
-      gridTemplateColumns: showScores ? 'auto 1fr auto auto' : 'auto 1fr auto',
+      gridTemplateColumns: `auto 1fr auto${isSets ? ' auto' : ''}${showScores ? ' auto' : ''}`,
     };
 
     return (
@@ -153,6 +155,24 @@ export default class SearchResultsList extends Component {
             />
           </button>
         </div>
+
+        {isSets && (
+          <div className={'results-list-header results-set-count-header'}>
+            <button
+              className="sort-results-button sort-by-length linky-button"
+              onClick={() => this.updateSort(sorts.COUNT)}
+            >
+              <FontAwesomeIcon
+                icon={faCaretDown}
+                className={
+                  'sort-results-arrow left-arrow ' +
+                  this.getSortArrowClasses(sorts.COUNT)
+                }
+              />
+              <span className="sort-results-text">Count</span>
+            </button>
+          </div>
+        )}
 
         <div
           className={
@@ -216,7 +236,7 @@ export default class SearchResultsList extends Component {
                 className={'results-word' + (index % 2 ? ' even-result' : '')}
                 key={index}
               >
-                {this.props.searchMode.type === searchTypes.SETS ? (
+                {isSets ? (
                   <div className="results-set">
                     {x.map((value) => (
                       <div className="results-set-result" key={value}>
@@ -234,6 +254,17 @@ export default class SearchResultsList extends Component {
                 )}
               </div>
 
+              {isSets && (
+                <div
+                  className={
+                    'results-set-count' + (index % 2 ? ' even-result' : '')
+                  }
+                  key={index + 'count'}
+                >
+                  {x.length}
+                </div>
+              )}
+
               <div
                 className={
                   'results-length' +
@@ -243,7 +274,7 @@ export default class SearchResultsList extends Component {
                 key={index + 'len'}
               >
                 <span className="results-length-text">
-                  {this.props.searchMode.type === searchTypes.SETS ? (
+                  {isSets ? (
                     <div className="results-set">
                       {x.map((value) => (
                         <div className="results-set-result" key={value}>
@@ -266,7 +297,7 @@ export default class SearchResultsList extends Component {
                   }
                   key={index + 'score'}
                 >
-                  {this.props.searchMode.type === searchTypes.SETS ? (
+                  {isSets ? (
                     <div className="results-set results-set-score">
                       {x.map((value) => (
                         <div
