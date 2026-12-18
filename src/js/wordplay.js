@@ -57,6 +57,13 @@ export default class Wordplay {
     return caseInsensitiveRegex.test(word);
   }
 
+  // returns number of regex matches in word
+  static getRegexCount(word, regex) {
+    var caseInsensitiveRegex;
+    caseInsensitiveRegex = new RegExp(regex, 'gi');
+    return (word.match(caseInsensitiveRegex) || []).length;
+  }
+
   // returns whether the input is a valid simple pattern
   static isValidPattern(pattern) {
     return pattern.split('').every((letter) => /[\w?*]/.test(letter));

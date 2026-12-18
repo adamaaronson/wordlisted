@@ -855,6 +855,14 @@ const searchModes = [
         type: searchTypes.METRIC,
         func: () => (x) => Wordplay.getAlphabetStandardDeviation(x),
       },
+      {
+        value: 'regex-count',
+        label: 'Regex count',
+        desc: "Each word's number of matches for the given regex pattern, e.g. <code>(.)\\1</code> yields 3 for BOOKKEEPER",
+        fields: ['Regex'],
+        type: searchTypes.METRIC,
+        func: (regex) => (x) => Wordplay.getRegexCount(x, regex),
+      },
     ],
   },
   {

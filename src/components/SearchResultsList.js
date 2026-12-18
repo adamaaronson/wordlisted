@@ -291,7 +291,7 @@ export default class SearchResultsList extends Component {
                   key={index + 'metric'}
                 >
                   {this.props.searchMode
-                    .func()(x[0])
+                    .func(...this.props.functionInputs)(x[0])
                     .toFixed(
                       this.props.searchMode.value.includes('average') ||
                         this.props.searchMode.value.includes(

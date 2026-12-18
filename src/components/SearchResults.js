@@ -140,6 +140,7 @@ export default class SearchResults extends Component {
               maxResults={this.props.maxResults}
               wordlist={this.props.wordlist}
               searchMode={this.props.searchMode}
+              functionInputs={this.props.functionInputs}
             />
 
             <div className="below-results">

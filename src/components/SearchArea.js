@@ -27,6 +27,7 @@ export default class SearchArea extends Component {
     this.state = {
       searchMode: searchModes[0].options[0],
       resultsSearchMode: searchModes[0].options[0],
+      resultsFunctionInputs: [],
       inputValues: {},
       results: [],
       gotResults: false,
@@ -149,6 +150,7 @@ export default class SearchArea extends Component {
 
     this.setState({
       results: results,
+      resultsFunctionInputs: functionInputs,
       resultsSearchMode: this.state.searchMode,
       gotResults: true,
     });
@@ -294,8 +296,12 @@ export default class SearchArea extends Component {
       } else if (sortOrder === sorts.METRIC) {
         newResults.sort(
           (a, b) =>
-            oldState.resultsSearchMode.func()(b[0]) -
-            oldState.resultsSearchMode.func()(a[0]),
+            oldState.resultsSearchMode.func(...oldState.resultsFunctionInputs)(
+              b[0],
+            ) -
+            oldState.resultsSearchMode.func(...oldState.resultsFunctionInputs)(
+              a[0],
+            ),
         );
       }
 
@@ -400,6 +406,7 @@ export default class SearchArea extends Component {
               sortReverse={this.state.sortReverse}
               setSortOrder={this.sortResults}
               searchMode={this.state.resultsSearchMode}
+              functionInputs={this.state.resultsFunctionInputs}
               maxResults={
                 this.state.resultsSearchMode.type === searchTypes.SETS
                   ? 100
