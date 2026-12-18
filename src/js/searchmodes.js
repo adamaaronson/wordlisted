@@ -297,6 +297,14 @@ const searchModes = [
         func: (word) => (x) => Wordplay.addInside(word, x),
       },
       {
+        value: 'caesar-cipher',
+        label: 'Caesar cipher',
+        desc: 'Pairs of words formed by shifting every letter a given number of positions forward in the alphabet, e.g. 13 yields ABJURER → NOWHERE',
+        fields: ['Number'],
+        type: searchTypes.PAIRS,
+        func: (number) => (x) => Wordplay.caesarShift(x, parseInt(number)),
+      },
+      {
         value: 'regex-replacement',
         label: 'Regex replacement',
         desc: 'Pairs of words formed by performing a regex-based replacement, e.g. <code>^..(.*)$</code> and <code>$1</code> yields HEADDRESS → ADDRESS',
@@ -324,6 +332,25 @@ const searchModes = [
         fields: [],
         type: searchTypes.SETS,
         func: () => (x) => Wordplay.getLetterBank(x),
+      },
+      {
+        value: 'caesar-cipher-sets',
+        label: 'Caesar cipher sets',
+        desc: 'Sets of words that translate to each other by shifting their letters by a uniform number of positions in the alphabet, e.g. FLAP, SYNC, YETI',
+        fields: [],
+        type: searchTypes.SETS,
+        func: () => (x) => Wordplay.caesarNormalize(x),
+      },
+      {
+        value: 'cryptogram-sets',
+        label: 'Cryptogram sets',
+        desc: 'Sets of words that share the same cryptogram pattern (ignoring isograms), e.g. FALLOFF, SUBBASS, SUCCESS',
+        fields: [],
+        type: searchTypes.SETS,
+        func: () => (x) =>
+          Wordplay.isIsogram(x)
+            ? 'z' + x
+            : Wordplay.getCryptogramForm(x).join(''),
       },
     ],
   },

@@ -605,4 +605,26 @@ export default class Wordplay {
     }
     return true;
   }
+
+  static caesarNormalize(word) {
+    const offset = word.charCodeAt(0);
+    const nums = [];
+
+    for (let i = 0; i < word.length; i++) {
+      nums.push((word.charCodeAt(i) - offset + 26) % 26);
+    }
+
+    return nums.map((num) => String.fromCharCode(num)).join('');
+  }
+
+  static caesarShift(word, shift) {
+    const nums = [];
+    const A = 65;
+
+    for (let i = 0; i < word.length; i++) {
+      nums.push(((word.charCodeAt(i) + shift - A + 26) % 26) + A);
+    }
+
+    return nums.map((num) => String.fromCharCode(num)).join('');
+  }
 }
