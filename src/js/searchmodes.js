@@ -805,6 +805,43 @@ const searchModes = [
     ],
   },
   {
+    label: 'Values',
+    options: [
+      {
+        value: 'scrabble-value',
+        label: 'Scrabble value',
+        desc: "Each word's total Scrabble value, e.g. ZOO is 12",
+        fields: [],
+        type: searchTypes.METRIC,
+        func: () => (x) => Wordplay.getScrabbleScore(x),
+      },
+      {
+        value: 'average-scrabble-value',
+        label: 'Average Scrabble value',
+        desc: "Each word's average Scrabble value, e.g. ZOO is 4",
+        fields: [],
+        type: searchTypes.METRIC,
+        func: () => (x) => Wordplay.getScrabbleScore(x) / x.length,
+      },
+      {
+        value: 'word-points',
+        label: 'Word points',
+        desc: "Each word's total word points, where A is 1 and Z is 26, e.g. CAB is 6",
+        fields: [],
+        type: searchTypes.METRIC,
+        func: () => (x) => Wordplay.getWordScore(x),
+      },
+      {
+        value: 'average-word-points',
+        label: 'Average word points',
+        desc: "Each word's average word points, where A is 1 and Z is 26, e.g. CAB is 2",
+        fields: [],
+        type: searchTypes.METRIC,
+        func: () => (x) => Wordplay.getWordScore(x) / x.length,
+      },
+    ],
+  },
+  {
     label: 'Miscellaneous',
     options: [
       {

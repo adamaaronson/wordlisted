@@ -5,6 +5,7 @@ const searchTypes = {
   MAPPAIRS: 3,
   WITHSET: 4,
   SETS: 5,
+  POINTS: 6,
 };
 
 export default searchTypes;

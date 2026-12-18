@@ -19,6 +19,11 @@ export default class Wordplay {
     return [...new Set(word)].sort().join('');
   }
 
+  // returns word with diacritics removed
+  static removeDiacritics(word) {
+    return word.normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  }
+
   // returns whether word1 and word2 are anagrams
   static areAnagrams(word1, word2) {
     var sortedWord1 = this.sort(word1);
@@ -654,5 +659,46 @@ export default class Wordplay {
       }
     }
     return true;
+  }
+
+  static getScrabbleScore(word) {
+    const SCRABBLE_VALUES = {
+      A: 1,
+      B: 3,
+      C: 3,
+      D: 2,
+      E: 1,
+      F: 4,
+      G: 2,
+      H: 4,
+      I: 1,
+      J: 8,
+      K: 5,
+      L: 1,
+      M: 3,
+      N: 1,
+      O: 1,
+      P: 3,
+      Q: 10,
+      R: 1,
+      S: 1,
+      T: 1,
+      U: 1,
+      V: 4,
+      W: 4,
+      X: 8,
+      Y: 4,
+      Z: 10,
+    };
+
+    return [...this.removeDiacritics(word)].reduce((score, char) => {
+      return score + (SCRABBLE_VALUES[char] || 1);
+    }, 0);
+  }
+
+  static getWordScore(word) {
+    return [...this.removeDiacritics(word)].reduce((score, char) => {
+      return score + (char.charCodeAt(0) - 64);
+    }, 0);
   }
 }

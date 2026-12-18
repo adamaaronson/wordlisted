@@ -291,6 +291,12 @@ export default class SearchArea extends Component {
         });
       } else if (sortOrder === sorts.COUNT) {
         newResults.sort((a, b) => b.length - a.length);
+      } else if (sortOrder === sorts.METRIC) {
+        newResults.sort(
+          (a, b) =>
+            oldState.resultsSearchMode.func()(b[0]) -
+            oldState.resultsSearchMode.func()(a[0]),
+        );
       }
 
       return {

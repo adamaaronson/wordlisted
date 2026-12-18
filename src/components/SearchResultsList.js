@@ -130,9 +130,10 @@ export default class SearchResultsList extends Component {
     );
 
     let isSets = this.props.searchMode.type === searchTypes.SETS;
+    let isMetric = this.props.searchMode.type === searchTypes.METRIC;
 
     let resultsStyle = {
-      gridTemplateColumns: `auto 1fr auto${isSets ? ' auto' : ''}${showScores ? ' auto' : ''}`,
+      gridTemplateColumns: `auto 1fr auto${isSets || isMetric ? ' auto' : ''}${showScores ? ' auto' : ''}`,
     };
 
     return (
@@ -170,6 +171,24 @@ export default class SearchResultsList extends Component {
                 }
               />
               <span className="sort-results-text">Count</span>
+            </button>
+          </div>
+        )}
+
+        {isMetric && (
+          <div className={'results-list-header results-set-count-header'}>
+            <button
+              className="sort-results-button sort-by-length linky-button"
+              onClick={() => this.updateSort(sorts.METRIC)}
+            >
+              <FontAwesomeIcon
+                icon={faCaretDown}
+                className={
+                  'sort-results-arrow left-arrow ' +
+                  this.getSortArrowClasses(sorts.METRIC)
+                }
+              />
+              <span className="sort-results-text">Value</span>
             </button>
           </div>
         )}
@@ -262,6 +281,20 @@ export default class SearchResultsList extends Component {
                   key={index + 'count'}
                 >
                   {x.length}
+                </div>
+              )}
+              {isMetric && (
+                <div
+                  className={
+                    'results-set-count' + (index % 2 ? ' even-result' : '')
+                  }
+                  key={index + 'metric'}
+                >
+                  {this.props.searchMode
+                    .func()(x[0])
+                    .toFixed(
+                      this.props.searchMode.value.includes('average') ? 3 : 0,
+                    )}
                 </div>
               )}
 

@@ -72,6 +72,11 @@ $table-padding: 8px;
   text-align: right;
 }
 
+.results-set-count-header {
+  text-align: right;
+  padding-right: $table-padding;
+}
+
 .results-length,
 .results-score {
   text-align: right;

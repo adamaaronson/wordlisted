@@ -8,6 +8,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch } from '@fortawesome/free-solid-svg-icons';
 import Wordplay from '../js/wordplay.js';
 import getResults from './getResults.js';
+import searchTypes from '../js/searchtypes.js';
 
 export default function SearchModeModal(props) {
   const { wordlist, onSearchModeChange, searchMode, setShowingModal } = props;
@@ -84,11 +85,13 @@ export default function SearchModeModal(props) {
                 }}
               >
                 {option.label}
-                {option.fields.length === 0 && wordlist.list.length < 10000 && (
-                  <span className="search-mode-results-count">
-                    {getResults(wordlist, option, []).length}
-                  </span>
-                )}
+                {option.fields.length === 0 &&
+                  wordlist.list.length < 10000 &&
+                  option.type !== searchTypes.METRIC && (
+                    <span className="search-mode-results-count">
+                      {getResults(wordlist, option, []).length}
+                    </span>
+                  )}
               </button>
             ))}
           </div>
