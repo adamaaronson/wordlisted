@@ -719,4 +719,14 @@ export default class Wordplay {
       true,
     );
   }
+
+  static getSubstrings(word) {
+    const substrings = new Set();
+    for (let i = 0; i < word.length; i++) {
+      for (let j = i + 1; j < word.length + 1; j++) {
+        substrings.add(word.slice(i, j));
+      }
+    }
+    return [...substrings];
+  }
 }

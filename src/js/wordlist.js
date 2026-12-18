@@ -105,13 +105,12 @@ export default class Wordlist {
   getMultipairs(func) {
     let multipairs = [];
 
-    for (let word of this.list) {
-      multipairs = multipairs.concat(
-        func(word)
-          .map((word2) => ({ word1: word, word2: word2 }))
-          .filter((pair) => pair.word1 !== pair.word2)
-          .filter((pair) => this.set.has(pair.word2)),
-      );
+    for (const word1 of this.list) {
+      for (const word2 of func(word1)) {
+        if (word2 !== word1 && this.set.has(word2)) {
+          multipairs.push({ word1, word2 });
+        }
+      }
     }
 
     return multipairs;

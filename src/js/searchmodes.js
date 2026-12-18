@@ -265,6 +265,14 @@ const searchModes = [
           x.endsWith('S') && !x.endsWith('SS') ? '' : x.slice(0, x.length - 1),
       },
       {
+        value: 'contains',
+        label: 'Contains',
+        desc: 'Pairs of words where one word contains the other, e.g. HOMEOWNER → MEOW',
+        fields: [],
+        type: searchTypes.MULTIPAIRS,
+        func: () => (x) => Wordplay.getSubstrings(x),
+      },
+      {
         value: 'sidesplitting',
         label: 'Side splitting',
         desc: 'Pairs of words formed by removing the first and last letter, e.g. SLOBBIEST → LOBBIES',
