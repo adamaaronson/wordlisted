@@ -640,6 +640,13 @@ export default class Wordplay {
     return nums.map((num) => String.fromCharCode(num)).join('');
   }
 
+  static atbashCipher(word) {
+    const atbash = [...this.removeDiacritics(word)]
+      .map((char) => String.fromCharCode(155 - char.charCodeAt(0)))
+      .join('');
+    return atbash < word ? '' : atbash;
+  }
+
   static isAlphabetChunk(word) {
     const charCodes = [
       ...new Set(Array.from(word, (char) => char.charCodeAt(0))),

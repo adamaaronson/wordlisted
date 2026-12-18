@@ -313,6 +313,14 @@ const searchModes = [
         func: (number) => (x) => Wordplay.caesarShift(x, parseInt(number)),
       },
       {
+        value: 'atbash-cipher',
+        label: 'Atbash cipher',
+        desc: 'Pairs of words formed by swapping A with Z, B with Y, and so on, e.g. GIRTH → TRIGS',
+        fields: [],
+        type: searchTypes.PAIRS,
+        func: () => (x) => Wordplay.atbashCipher(x),
+      },
+      {
         value: 'regex-replacement',
         label: 'Regex replacement',
         desc: 'Pairs of words formed by performing a regex-based replacement, e.g. <code>^..(.*)$</code> and <code>$1</code> yields HEADDRESS → ADDRESS',
