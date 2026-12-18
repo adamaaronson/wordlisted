@@ -680,6 +680,17 @@ const searchModes = [
         func: () => (x) => Wordplay.usesLettersFrom(x, 'AEILNORSTU'),
       },
       {
+        value: 'qwerty-keyboard-row',
+        label: 'QWERTY keyboard row',
+        desc: 'Words spelled with QWERTYUIOP, ASDFGHJKL, or ZXCVBNM, a single row of the QWERTY keyboard, e.g. TYPEWRITER',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.usesLettersFrom(x, 'QWERTYUIOP') ||
+          Wordplay.usesLettersFrom(x, 'ASDFGHJKL') ||
+          Wordplay.usesLettersFrom(x, 'ZXCVBNM'),
+      },
+      {
         value: 'hawaiian-alphabet',
         label: 'Hawaiian alphabet',
         desc: 'Words spelled with AEHIKLMNOPUW, the Hawaiian alphabet, e.g. EPIPHENOMENON',
