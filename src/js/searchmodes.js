@@ -331,62 +331,6 @@ const searchModes = [
     ],
   },
   {
-    label: 'Sets',
-    options: [
-      {
-        value: 'anagram-sets',
-        label: 'Anagram sets',
-        desc: 'Sets of words that are anagrams of each other, e.g. ALLERGY, GALLERY, LARGELY, REGALLY',
-        fields: [],
-        type: searchTypes.SETS,
-        func: () => (x) => Wordplay.sort(x),
-      },
-      {
-        value: 'letter-bank-sets',
-        label: 'Letter bank sets',
-        desc: 'Sets of words that share the same set of letters, ignoring repeats, e.g. BAN, NAB, BANANA',
-        fields: [],
-        type: searchTypes.SETS,
-        func: () => (x) => Wordplay.getLetterBank(x),
-      },
-      {
-        value: 'consonantcy-sets',
-        label: 'Consonantcy sets',
-        desc: 'Sets of words that share the same consonants in the same order, e.g. SNORT, SENORITA, SONORITY, SENIORITY',
-        fields: [],
-        type: searchTypes.SETS,
-        func: () => (x) => Wordplay.removeVowels(x),
-      },
-      {
-        value: 'vowelcy-sets',
-        label: 'Vowelcy sets',
-        desc: 'Sets of words that share the same vowels in the same order, e.g. CONTIGUOUS, CONTINUOUS, CONSPICUOUS, PROMISCUOUS',
-        fields: [],
-        type: searchTypes.SETS,
-        func: () => (x) => Wordplay.removeConsonants(x),
-      },
-      {
-        value: 'cryptogram-sets',
-        label: 'Cryptogram sets',
-        desc: 'Sets of words that share the same cryptogram pattern (ignoring isograms), e.g. FALLOFF, SUBBASS, SUCCESS',
-        fields: [],
-        type: searchTypes.SETS,
-        func: () => (x) =>
-          Wordplay.isIsogram(x)
-            ? 'z' + x
-            : Wordplay.getCryptogramForm(x).join(''),
-      },
-      {
-        value: 'caesar-cipher-sets',
-        label: 'Caesar cipher sets',
-        desc: 'Sets of words that translate to each other by shifting their letters by a uniform number of positions in the alphabet, e.g. FLAP, SYNC, YETI',
-        fields: [],
-        type: searchTypes.SETS,
-        func: () => (x) => Wordplay.caesarNormalize(x),
-      },
-    ],
-  },
-  {
     label: 'Two parts',
     options: [
       {
@@ -442,6 +386,62 @@ const searchModes = [
         type: searchTypes.WITHSET,
         func: (word1, word2, wordset) => (x) =>
           Wordplay.precedeOrFollow(x, word1, false, word2, true, wordset),
+      },
+    ],
+  },
+  {
+    label: 'Sets',
+    options: [
+      {
+        value: 'anagram-sets',
+        label: 'Anagram sets',
+        desc: 'Sets of words that are anagrams of each other, e.g. ALLERGY, GALLERY, LARGELY, REGALLY',
+        fields: [],
+        type: searchTypes.SETS,
+        func: () => (x) => Wordplay.sort(x),
+      },
+      {
+        value: 'letter-bank-sets',
+        label: 'Letter bank sets',
+        desc: 'Sets of words that share the same set of letters, ignoring repeats, e.g. BAN, NAB, BANANA',
+        fields: [],
+        type: searchTypes.SETS,
+        func: () => (x) => Wordplay.getLetterBank(x),
+      },
+      {
+        value: 'consonantcy-sets',
+        label: 'Consonantcy sets',
+        desc: 'Sets of words that share the same consonants in the same order, e.g. SNORT, SENORITA, SONORITY, SENIORITY',
+        fields: [],
+        type: searchTypes.SETS,
+        func: () => (x) => Wordplay.removeVowels(x),
+      },
+      {
+        value: 'vowelcy-sets',
+        label: 'Vowelcy sets',
+        desc: 'Sets of words that share the same vowels in the same order, e.g. CONTIGUOUS, CONTINUOUS, CONSPICUOUS, PROMISCUOUS',
+        fields: [],
+        type: searchTypes.SETS,
+        func: () => (x) => Wordplay.removeConsonants(x),
+      },
+      {
+        value: 'cryptogram-sets',
+        label: 'Cryptogram sets',
+        desc: 'Sets of words that share the same cryptogram pattern (ignoring isograms), e.g. FALLOFF, SUBBASS, SUCCESS',
+        fields: [],
+        type: searchTypes.SETS,
+        func: () => (x) =>
+          Wordplay.isIsogram(x)
+            ? 'z' + x
+            : Wordplay.getCryptogramForm(x).join(''),
+      },
+      {
+        value: 'caesar-cipher-sets',
+        label: 'Caesar cipher sets',
+        desc: 'Sets of words that translate to each other by shifting their letters by a uniform number of positions in the alphabet, e.g. FLAP, SYNC, YETI',
+        fields: [],
+        type: searchTypes.SETS,
+        func: () => (x) => Wordplay.caesarNormalize(x),
       },
     ],
   },
@@ -530,6 +530,14 @@ const searchModes = [
         func: () => (x) => Wordplay.isTriangular(x),
       },
       {
+        value: 'paired-letters',
+        label: 'Paired letters',
+        desc: 'Words whose letters all appear an even number of times, e.g. SNIFFINESSES',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isPairedLetters(x),
+      },
+      {
         value: 'alphabetical',
         label: 'Alphabetical',
         desc: 'Words whose letters are in alphabetical order, e.g. FORTY',
@@ -601,6 +609,14 @@ const searchModes = [
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isAlphabeticallyNonadjacent(x),
+      },
+      {
+        value: 'alphabet-line',
+        label: 'Alphabet line',
+        desc: 'Words whose letters move through the alphabet at a steady rate, e.g. DINS',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isAlphabetLine(x),
       },
       {
         value: 'alphabet-circle',
@@ -737,6 +753,18 @@ const searchModes = [
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.usesLettersFrom(x, 'YUIOPHJKLNM'),
+      },
+      {
+        value: 'qwerty-alternating-hands',
+        label: 'QWERTY alternating hands',
+        desc: 'Words that alternate between the left-handed and right-handed keys of a QWERTY keyboard, e.g. DISMANTLEMENT',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.matchesRegex(
+            x,
+            /^[QWERTASDFGZXCVB]?([YUIOPHJKLNM][QWERTASDFGZXCVB])*[YUIOPHJKLNM]?$/,
+          ),
       },
       {
         value: 'hawaiian-alphabet',

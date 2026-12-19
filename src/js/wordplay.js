@@ -470,6 +470,14 @@ export default class Wordplay {
     return counts.size === 1 && !counts.has(1);
   }
 
+  static isPairedLetters(word) {
+    const letterCounts = new Map();
+    for (const letter of word) {
+      letterCounts.set(letter, (letterCounts.get(letter) ?? 0) + 1);
+    }
+    return letterCounts.values().every((count) => count % 2 === 0);
+  }
+
   static isTriangular(word) {
     const letterCounts = new Map();
     for (const letter of word) {
@@ -680,6 +688,15 @@ export default class Wordplay {
       }
     }
     return true;
+  }
+
+  static isAlphabetLine(word) {
+    const charCodes = Array.from(word, (char) => char.charCodeAt(0));
+    if (charCodes.length < 3) {
+      return true;
+    }
+    const diff = charCodes[1] - charCodes[0];
+    return charCodes.every((n, i) => i === 0 || n - charCodes[i - 1] === diff);
   }
 
   static getScrabbleScore(word) {
