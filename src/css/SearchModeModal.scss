@@ -1,77 +1,73 @@
-@import "App.scss";
+@import 'App.scss';
 
 .search-mode-modal {
-    border-radius: 10px;
-    background-color: $dark-gray;
-    height: calc(100dvh - 2 * $spacer);
-    width: 100vw;
-    max-width: 400px;
-    margin: $spacer;
-    overflow-y: auto;
+  border-radius: 10px;
+  background-color: $dark-gray;
+  height: calc(100dvh - 2 * $spacer);
+  width: 100vw;
+  max-width: 400px;
+  margin: $spacer;
+  display: flex;
+  flex-direction: column;
 }
 
 .search-mode-search-bar-background {
-    top: 0;
-    position: sticky;
-    padding-top: 25px;
-    padding-bottom: 25px;
-    background: $dark-gray;
-    z-index: 1000;
+  padding-block: 20px;
 }
 
 .search-mode-search-bar {
-    background-color: $medium-gray;
-    padding: 5px;
-    border-radius: 3px;
-    margin-inline: 25px;
+  background-color: $medium-gray;
+  padding: 5px;
+  border-radius: 3px;
+  margin-inline: 25px;
 
-    input {
-        appearance: none;
-        background: none;
-        outline: none;
-        border: none;
-        margin-left: 5px;
-        font-family: inherit;
-        color: $white;
-        width: calc(100% - 2em);
-        font-size: 16px;
-    }
+  input {
+    appearance: none;
+    background: none;
+    outline: none;
+    border: none;
+    margin-left: 5px;
+    font-family: inherit;
+    color: $white;
+    width: calc(100% - 2em);
+    font-size: 16px;
+  }
 }
 
 .search-mode-categories {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    z-index: 999;
-    padding-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding-bottom: 25px;
+  overflow-y: auto;
 }
 
 .search-mode-category-label {
-    text-transform: uppercase;
-    font-size: 14px;
-    margin-left: 25px;
-    margin-bottom: 0.2em;
+  text-transform: uppercase;
+  font-size: 14px;
+  margin-left: 25px;
+  margin-bottom: 0.2em;
 }
 
 .search-mode {
-    appearance: none;
-    border: none;
-    width: 100%;
-    background: none;
-    text-align: left;
-    color: $white;
-    font-family: inherit;
-    font-weight: bold;
-    font-size: 20px;
-    padding-block: 0.25em;
-    padding-inline: 25px;
-    cursor: pointer;
+  appearance: none;
+  border: none;
+  width: 100%;
+  background: none;
+  text-align: left;
+  color: $white;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 20px;
+  padding-block: 0.25em;
+  padding-inline: 25px;
+  cursor: pointer;
 
-    &.selected {
-        background-color: $medium-gray;
-    }
+  &.selected {
+    background-color: $medium-gray;
+  }
 
-    &:hover {
-        background-color: $decent-gray;
-    }
+  &:hover {
+    background-color: $decent-gray;
+  }
 }
