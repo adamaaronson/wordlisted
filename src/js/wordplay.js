@@ -605,6 +605,7 @@ export default class Wordplay {
   }
 
   static isAlphabetHill(word, valley = false) {
+    let started = false;
     let turned = false;
     for (let i = 1; i < word.length; i++) {
       const rises = word[i] > word[i - 1];
@@ -612,10 +613,16 @@ export default class Wordplay {
       const firstLeg = valley ? falls : rises;
       const secondLeg = valley ? rises : falls;
 
-      if (secondLeg) turned = true;
-      if (firstLeg && turned) return false;
+      if (firstLeg) {
+        if (turned) return false;
+        started = true;
+      }
+      if (secondLeg) {
+        if (!started) return false;
+        turned = true;
+      }
     }
-    return true;
+    return turned;
   }
 
   static caesarNormalize(word) {
