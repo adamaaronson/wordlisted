@@ -273,8 +273,8 @@ const searchModes = [
         func: () => (x) => x.slice(1, x.length - 1),
       },
       {
-        value: 'contains',
-        label: 'Contains',
+        value: 'contains-other',
+        label: 'Contains other',
         desc: 'Pairs of words where one word contains the other, e.g. HOMEOWNER → MEOW',
         fields: [],
         type: searchTypes.MULTIPAIRS,
