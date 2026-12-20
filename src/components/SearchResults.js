@@ -1,78 +1,116 @@
-import React, { Component } from 'react';
+import React, { useState } from 'react';
 import '../css/SearchResults.scss';
 import SearchResultsList from './SearchResultsList';
 import SearchResultsNavigator from './SearchResultsNavigator';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faClose } from '@fortawesome/free-solid-svg-icons';
+import { filterResults } from './SearchFilters';
+import sorts from '../js/resultsorts';
 
-export default class SearchResults extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      firstIndex: 0,
-    };
+const EMPTY_FILTERS = {
+  minLength: null,
+  maxLength: null,
+  minScore: null,
+  maxScore: null,
+  minValue: null,
+  maxValue: null,
+  minSetCount: null,
+  maxSetCount: null,
+};
 
-    this.showPrevResults = this.showPrevResults.bind(this);
-    this.showNextResults = this.showNextResults.bind(this);
-    this.downloadAsTxt = this.downloadAsTxt.bind(this);
+function SearchResults(props) {
+  const {
+    results,
+    wordlist,
+    sortOrder,
+    sortReverse,
+    setSortOrder,
+    searchMode,
+    functionInputs,
+    maxResults,
+  } = props;
+
+  const [firstIndex, setFirstIndex] = useState(0);
+  const [showFilters, setShowFilters] = useState(false);
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
+
+  const [prev, setPrev] = useState({
+    results,
+    sortOrder,
+    sortReverse,
+    filters,
+  });
+  if (
+    prev.results !== results ||
+    prev.sortOrder !== sortOrder ||
+    prev.sortReverse !== sortReverse ||
+    prev.filters.minLength !== filters.minLength ||
+    prev.filters.maxLength !== filters.maxLength ||
+    prev.filters.minScore !== filters.minScore ||
+    prev.filters.maxScore !== filters.maxScore ||
+    prev.filters.minValue !== filters.minValue ||
+    prev.filters.maxValue !== filters.maxValue ||
+    prev.filters.minSetCount !== filters.minSetCount ||
+    prev.filters.maxSetCount !== filters.maxSetCount
+  ) {
+    setPrev({ results, sortOrder, sortReverse, filters });
+    setFirstIndex(0);
   }
 
-  shouldComponentUpdate(nextProps, nextState) {
-    if (
-      this.props.results !== nextProps.results ||
-      this.props.sortOrder !== nextProps.sortOrder ||
-      this.props.sortReverse !== nextProps.sortReverse
-    ) {
-      this.setState({
-        firstIndex: 0,
-      });
-    }
-
-    return (
-      this.props.isLoading !== nextProps.isLoading ||
-      this.props.results !== nextProps.results ||
-      this.props.sortOrder !== nextProps.sortOrder ||
-      this.props.sortReverse !== nextProps.sortReverse ||
-      this.state.firstIndex !== nextState.firstIndex
-    );
-  }
-
-  jumpToTop() {
+  function jumpToTop() {
     document.getElementById('search-results-box').scrollIntoView();
   }
 
-  showPrevResults(shouldJump) {
-    this.setState({
-      firstIndex: this.state.firstIndex - this.props.maxResults,
-    });
+  function showPrevResults(shouldJump) {
+    setFirstIndex((firstIndex) => firstIndex - maxResults);
 
     if (shouldJump) {
-      this.jumpToTop();
+      jumpToTop();
     }
   }
 
-  showNextResults(shouldJump) {
-    this.setState({
-      firstIndex: this.state.firstIndex + this.props.maxResults,
-    });
+  function showNextResults(shouldJump) {
+    setFirstIndex((firstIndex) => firstIndex + maxResults);
 
     if (shouldJump) {
-      this.jumpToTop();
+      jumpToTop();
+    }
+  }
+
+  const filteredResults = filterResults(
+    results,
+    filters,
+    wordlist,
+    searchMode,
+    functionInputs,
+  );
+
+  // filters can mess up the sorting order when sorting by set count
+  if (
+    sortOrder === sorts.COUNT &&
+    !Object.values(filters).every((value) => value === null)
+  ) {
+    filteredResults.sort((a, b) => b.length - a.length);
+
+    if (sortReverse) {
+      filteredResults.reverse();
     }
   }
 
   // derived from https://stackoverflow.com/questions/44656610/download-a-string-as-txt-file-in-react/44661948
-  downloadAsTxt() {
+  function downloadAsTxt() {
     const element = document.createElement('a');
     const file = new Blob(
       [
-        this.props.results
+        filteredResults
           .map((result) =>
             result
               .map(
                 (word) =>
                   // word optionally followed by semicolon and score
                   word +
-                  (this.props.wordlist.scores[word] !== undefined
-                    ? ';' + this.props.wordlist.scores[word]
+                  (wordlist.scores[word] !== undefined
+                    ? ';' + wordlist.scores[word]
                     : ''),
               )
               .join(', '),
@@ -83,81 +121,113 @@ export default class SearchResults extends Component {
     );
 
     element.href = URL.createObjectURL(file);
-    element.download = `${this.props.searchMode.value}-results.txt`;
+    element.download = `${searchMode.value}-results.txt`;
     document.body.appendChild(element);
     element.click();
   }
 
-  render() {
-    return (
-      <div className="search-results">
-        <div className="results-counter">
-          <div className="results-count-label">Results</div>
-          {this.props.results.length > 0 && !this.props.isLoading ? (
-            <div className="results-count">
-              <div className="results-count-number">
-                {this.props.results.length}
-              </div>
-              {this.props.results.length > this.props.maxResults && (
-                <SearchResultsNavigator
-                  numResults={this.props.results.length}
-                  maxResults={this.props.maxResults}
-                  firstIndex={this.state.firstIndex}
-                  showPrevResults={this.showPrevResults}
-                  showNextResults={this.showNextResults}
-                  jumpToTop={false}
-                />
-              )}
-              <div className="download-results-button-wrapper">
-                <button
-                  className="nice-button small-button blue-button download-results-button"
-                  onClick={this.downloadAsTxt}
-                >
-                  Download
-                </button>
-              </div>
-            </div>
-          ) : this.props.isLoading ? (
-            <div className="results-count no-results">
-              <div className="loading-icon">Loading...</div>
-            </div>
-          ) : (
-            <div className="results-count no-results">
-              <div className="no-results-message">I have no words...</div>
-              <div className="no-results-icon">😭</div>
-            </div>
-          )}
-        </div>
+  const showScores = !results.every((result) =>
+    result.every((word) => wordlist.scores[word] === undefined),
+  );
 
-        {this.props.results.length > 0 && (
-          <>
-            <SearchResultsList
-              sortOrder={this.props.sortOrder}
-              sortReverse={this.props.sortReverse}
-              setSortOrder={this.props.setSortOrder}
-              results={this.props.results}
-              firstIndex={this.state.firstIndex}
-              maxResults={this.props.maxResults}
-              wordlist={this.props.wordlist}
-              searchMode={this.props.searchMode}
-              functionInputs={this.props.functionInputs}
-            />
-
-            <div className="below-results">
-              {this.props.results.length > this.props.maxResults && (
-                <SearchResultsNavigator
-                  numResults={this.props.results.length}
-                  maxResults={this.props.maxResults}
-                  firstIndex={this.state.firstIndex}
-                  showPrevResults={this.showPrevResults}
-                  showNextResults={this.showNextResults}
-                  jumpToTop={true}
-                />
-              )}
+  return (
+    <div className="search-results">
+      <div className="results-counter">
+        <div className="results-count-label">Results</div>
+        {results.length > 0 && (
+          <div className="results-count">
+            <div className="results-count-number">{filteredResults.length}</div>
+            {filteredResults.length > maxResults && (
+              <SearchResultsNavigator
+                numResults={filteredResults.length}
+                maxResults={maxResults}
+                firstIndex={firstIndex}
+                showPrevResults={showPrevResults}
+                showNextResults={showNextResults}
+                jumpToTop={false}
+              />
+            )}
+            <div className="download-results-button-wrapper">
+              <button
+                className="nice-button small-button download-results-button"
+                onClick={() => {
+                  if (showFilters) {
+                    setFilters(EMPTY_FILTERS);
+                  }
+                  setShowFilters((showFilters) => !showFilters);
+                }}
+              >
+                {showFilters ? (
+                  <span>
+                    Filter{' '}
+                    <FontAwesomeIcon
+                      icon={faClose}
+                      style={{ marginLeft: '0.25em' }}
+                    />
+                  </span>
+                ) : (
+                  'Filter'
+                )}
+              </button>
+              <button
+                className="nice-button small-button blue-button download-results-button"
+                onClick={downloadAsTxt}
+              >
+                Download
+              </button>
             </div>
-          </>
+          </div>
         )}
       </div>
-    );
-  }
+
+      {results.length > 0 && (
+        <>
+          <SearchResultsList
+            sortOrder={sortOrder}
+            sortReverse={sortReverse}
+            setSortOrder={setSortOrder}
+            results={filteredResults}
+            firstIndex={firstIndex}
+            maxResults={maxResults}
+            wordlist={wordlist}
+            searchMode={searchMode}
+            functionInputs={functionInputs}
+            showFilters={showFilters}
+            filters={filters}
+            setFilters={setFilters}
+            showScores={showScores}
+          />
+
+          <div className="below-results">
+            {filteredResults.length > maxResults && (
+              <SearchResultsNavigator
+                numResults={filteredResults.length}
+                maxResults={maxResults}
+                firstIndex={firstIndex}
+                showPrevResults={showPrevResults}
+                showNextResults={showNextResults}
+                jumpToTop={true}
+              />
+            )}
+          </div>
+        </>
+      )}
+      <div className="results-counter">
+        {filteredResults.length === 0 && (
+          <div className="results-count no-results">
+            <div className="no-results-message">I have no words...</div>
+            <div className="no-results-icon">😭</div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 }
+
+export default React.memo(SearchResults, (prevProps, nextProps) => {
+  return (
+    prevProps.results === nextProps.results &&
+    prevProps.sortOrder === nextProps.sortOrder &&
+    prevProps.sortReverse === nextProps.sortReverse
+  );
+});

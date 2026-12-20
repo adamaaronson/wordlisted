@@ -264,8 +264,18 @@ export default class SearchArea extends Component {
         newSortReverse = !oldState.sortReverse;
         sortOrder = oldState.sortOrder;
       } else if (sortOrder === sorts.ABC) {
+        if (oldState.searchMode.type === searchTypes.SETS) {
+          newResults = newResults.map((x) =>
+            x.sort((a, b) => a.localeCompare(b)),
+          );
+        }
         newResults.sort((a, b) => a[0].localeCompare(b[0]));
       } else if (sortOrder === sorts.LENGTH) {
+        if (oldState.searchMode.type === searchTypes.SETS) {
+          newResults = newResults.map((x) =>
+            x.sort((a, b) => a.length - b.length),
+          );
+        }
         const maxCount = newResults.reduce(
           (m, row) => Math.max(m, row.length),
           0,
@@ -278,6 +288,15 @@ export default class SearchArea extends Component {
           return 0;
         });
       } else if (sortOrder === sorts.SCORE) {
+        if (oldState.searchMode.type === searchTypes.SETS) {
+          newResults = newResults.map((x) =>
+            x.sort(
+              (a, b) =>
+                (oldState.wordlist.scores[b] ?? 0) -
+                (oldState.wordlist.scores[a] ?? 0),
+            ),
+          );
+        }
         const maxCount = newResults.reduce(
           (m, row) => Math.max(m, row.length),
           0,
@@ -293,7 +312,7 @@ export default class SearchArea extends Component {
         });
       } else if (sortOrder === sorts.COUNT) {
         newResults.sort((a, b) => b.length - a.length);
-      } else if (sortOrder === sorts.METRIC) {
+      } else if (sortOrder === sorts.VALUE) {
         newResults.sort(
           (a, b) =>
             oldState.resultsSearchMode.func(...oldState.resultsFunctionInputs)(
@@ -399,7 +418,6 @@ export default class SearchArea extends Component {
             ></div>
 
             <SearchResults
-              isLoading={this.state.isLoadingResults}
               results={this.state.results}
               wordlist={this.state.wordlist}
               sortOrder={this.state.sortOrder}

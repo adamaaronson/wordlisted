@@ -18,6 +18,7 @@ $table-padding: 8px;
 .results-list {
   text-align: left;
   display: grid;
+  font-variant-numeric: tabular-nums;
 
   & > * {
     padding-top: 4px;
@@ -108,7 +109,7 @@ $table-padding: 8px;
 }
 
 .results-number {
-  min-width: 50px;
+  min-width: 60px;
 
   @media (max-width: $mobile-width) {
     min-width: $spacer;
@@ -129,4 +130,44 @@ $table-padding: 8px;
 
 .reverse-sort {
   transform: rotate(180deg);
+}
+
+.results-filters {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin-bottom: 2px;
+}
+
+.results-filter {
+  width: 3.8em;
+  font-size: 14px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  appearance: none;
+  border: none;
+  background-color: $white;
+  color: $black;
+  font-weight: bold;
+  line-height: 1em;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+
+  &:focus {
+    outline: none;
+  }
+
+  &::placeholder {
+    font-weight: normal;
+    color: $decent-gray;
+  }
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  -moz-appearance: textfield;
+  appearance: textfield;
 }

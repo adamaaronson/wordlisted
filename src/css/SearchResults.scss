@@ -1,4 +1,4 @@
-@import "App.scss";
+@import 'App.scss';
 
 .search-results-box {
   padding-left: 0 !important;
@@ -8,6 +8,7 @@
 
 .results-counter {
   text-align: center;
+  font-variant-numeric: tabular-nums;
 
   .results-count-label {
     font-size: 24px;
@@ -21,6 +22,9 @@
 }
 
 .download-results-button-wrapper {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
   text-align: center;
 }
 

@@ -1,4 +1,4 @@
-@import "App.scss";
+@import 'App.scss';
 
 .wordlist-list {
   text-align: center;
@@ -24,8 +24,7 @@
 
 .wordlist-buttons {
   margin-top: 10px;
-}
-
-.change-wordlist-button {
-  margin-left: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
 }
