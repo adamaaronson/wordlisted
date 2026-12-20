@@ -138,6 +138,14 @@ const searchModes = [
         func: (center) => (x) => Wordplay.isDeadCenter(x, center),
       },
       {
+        value: 'interrupting-letter',
+        label: 'Interrupting letter',
+        desc: 'Words that contain the given word, interrupted by a letter, e.g. TWIST yields SHIRTWAIST',
+        fields: ['Word'],
+        type: searchTypes.SINGLE,
+        func: (word) => (x) => Wordplay.isInterruptingLetter(x, word),
+      },
+      {
         value: 'letter-changes',
         label: 'Letter changes',
         desc: 'Words that result from changing a certain number of letters in the given word, e.g. PERPETRATE with 1 yields PERPETUATE',
@@ -189,6 +197,24 @@ const searchModes = [
         fields: ['Replace all', 'With'],
         type: searchTypes.PAIRS,
         func: (replace, with_) => (x) => x.replaceAll(replace, with_),
+      },
+      {
+        value: 'replace-prefix',
+        label: 'Replace prefix',
+        desc: 'Pairs of words formed by replacing one prefix with another, e.g. replacing PRO with CON yields PROVINCE → CONVINCE',
+        fields: ['Replace', 'With'],
+        type: searchTypes.PAIRS,
+        func: (replace, with_) => (x) =>
+          Wordplay.replacePrefix(x, replace, with_),
+      },
+      {
+        value: 'replace-suffix',
+        label: 'Replace suffix',
+        desc: 'Pairs of words formed by replacing one suffix with another, e.g. replacing WARD with WORD yields AFTERWARD → AFTERWORD',
+        fields: ['Replace', 'With'],
+        type: searchTypes.PAIRS,
+        func: (replace, with_) => (x) =>
+          Wordplay.replaceSuffix(x, replace, with_),
       },
       {
         value: 'replace-any',

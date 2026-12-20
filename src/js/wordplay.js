@@ -325,6 +325,24 @@ export default class Wordplay {
     return results;
   }
 
+  static replacePrefix(word, from, to) {
+    from = this.cleanWord(from); // remove non-alpha characters
+    if (!from) {
+      return [];
+    }
+
+    return word.replace(new RegExp(`^${from}`, 'gi'), to);
+  }
+
+  static replaceSuffix(word, from, to) {
+    from = this.cleanWord(from); // remove non-alpha characters
+    if (!from) {
+      return [];
+    }
+
+    return word.replace(new RegExp(`${from}$`, 'gi'), to);
+  }
+
   // returns array of all possible words formed by replacing any letters in string with another
   static replaceAny(word, letters) {
     if (letters.length >= word.length) {
@@ -349,6 +367,18 @@ export default class Wordplay {
       word.slice((word.length - center.length) / 2).slice(0, center.length) ===
         center
     );
+  }
+
+  static isInterruptingLetter(word, contains) {
+    contains = this.cleanWord(contains);
+    for (let i = 1; i < contains.length; i++) {
+      if (
+        this.matchesRegex(word, `${contains.slice(0, i)}.${contains.slice(i)}`)
+      ) {
+        return true;
+      }
+    }
+    return false;
   }
 
   // returns word when swap1 and swap2 are swapped
