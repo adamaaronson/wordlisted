@@ -60,7 +60,7 @@ export default class Wordplay {
   // returns number of regex matches in word
   static getRegexCount(word, regex) {
     var caseInsensitiveRegex;
-    caseInsensitiveRegex = new RegExp(regex, 'gi');
+    caseInsensitiveRegex = new RegExp(`(?=(${regex}))`, 'gi');
     return (word.match(caseInsensitiveRegex) || []).length;
   }
 
