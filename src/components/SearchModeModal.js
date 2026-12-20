@@ -43,6 +43,8 @@ export default function SearchModeModal(props) {
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
+      e.preventDefault();
+      e.currentTarget.blur();
       if (
         visibleSearchModes.length > 0 &&
         visibleSearchModes[0].options.length > 0
