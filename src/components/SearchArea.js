@@ -313,15 +313,7 @@ export default class SearchArea extends Component {
       } else if (sortOrder === sorts.COUNT) {
         newResults.sort((a, b) => b.length - a.length);
       } else if (sortOrder === sorts.VALUE) {
-        newResults.sort(
-          (a, b) =>
-            oldState.resultsSearchMode.func(...oldState.resultsFunctionInputs)(
-              b[0],
-            ) -
-            oldState.resultsSearchMode.func(...oldState.resultsFunctionInputs)(
-              a[0],
-            ),
-        );
+        newResults.sort((a, b) => b[1] - a[1]);
       }
 
       return {
@@ -424,7 +416,6 @@ export default class SearchArea extends Component {
               sortReverse={this.state.sortReverse}
               setSortOrder={this.sortResults}
               searchMode={this.state.resultsSearchMode}
-              functionInputs={this.state.resultsFunctionInputs}
               maxResults={
                 this.state.resultsSearchMode.type === searchTypes.SETS
                   ? 100

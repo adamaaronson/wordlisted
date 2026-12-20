@@ -26,7 +26,6 @@ function SearchResults(props) {
     sortReverse,
     setSortOrder,
     searchMode,
-    functionInputs,
     maxResults,
   } = props;
 
@@ -77,13 +76,7 @@ function SearchResults(props) {
     }
   }
 
-  const filteredResults = filterResults(
-    results,
-    filters,
-    wordlist,
-    searchMode,
-    functionInputs,
-  );
+  const filteredResults = filterResults(results, filters, wordlist, searchMode);
 
   // filters can mess up the sorting order when sorting by set count
   if (
@@ -191,7 +184,6 @@ function SearchResults(props) {
             maxResults={maxResults}
             wordlist={wordlist}
             searchMode={searchMode}
-            functionInputs={functionInputs}
             showFilters={showFilters}
             filters={filters}
             setFilters={setFilters}

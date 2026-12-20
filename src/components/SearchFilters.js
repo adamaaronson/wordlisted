@@ -1,81 +1,89 @@
 import { useState } from 'react';
 import searchTypes from '../js/searchtypes';
 
-export function filterResults(
-  results,
-  filters,
-  wordlist,
-  searchMode,
-  functionInputs,
-) {
-  return searchMode.type === searchTypes.SETS
-    ? results
-        .map((result) =>
-          filters.minLength === null
-            ? result
-            : result.filter((x) => x.length >= filters.minLength),
-        )
-        .map((result) =>
-          filters.maxLength === null
-            ? result
-            : result.filter((x) => x.length <= filters.maxLength),
-        )
-        .map((result) =>
-          filters.minScore === null
-            ? result
-            : result.filter((x) => wordlist.scores[x] >= filters.minScore),
-        )
-        .map((result) =>
-          filters.maxScore === null
-            ? result
-            : result.filter((x) => wordlist.scores[x] <= filters.maxScore),
-        )
-        .filter(
-          (result) =>
-            filters.minSetCount === null ||
-            result.length >= filters.minSetCount,
-        )
-        .filter(
-          (result) =>
-            filters.maxSetCount === null ||
-            result.length <= filters.maxSetCount,
-        )
-        .filter((result) => result.length > 1)
-    : results
-        .filter(
-          (result) =>
-            filters.minLength === null ||
-            result.every((x) => x.length >= filters.minLength),
-        )
-        .filter(
-          (result) =>
-            filters.maxLength === null ||
-            result.every((x) => x.length <= filters.maxLength),
-        )
-        .filter(
-          (result) =>
-            filters.minScore === null ||
-            result.every((x) => wordlist.scores[x] >= filters.minScore),
-        )
-        .filter(
-          (result) =>
-            filters.maxScore === null ||
-            result.every((x) => wordlist.scores[x] <= filters.maxScore),
-        )
-        .filter(
-          (result) =>
-            filters.minValue === null ||
-            result.every(
-              (x) => searchMode.func(...functionInputs)(x) >= filters.minValue,
-            ),
-        )
-        .filter(
-          (result) =>
-            filters.maxValue === null ||
-            result.every(
-              (x) => searchMode.func(...functionInputs)(x) <= filters.maxValue,
-            ),
-        );
+export function filterResults(results, filters, wordlist, searchMode) {
+  if (searchMode.type === searchTypes.SETS) {
+    return results
+      .map((result) =>
+        filters.minLength === null
+          ? result
+          : result.filter((x) => x.length >= filters.minLength),
+      )
+      .map((result) =>
+        filters.maxLength === null
+          ? result
+          : result.filter((x) => x.length <= filters.maxLength),
+      )
+      .map((result) =>
+        filters.minScore === null
+          ? result
+          : result.filter((x) => wordlist.scores[x] >= filters.minScore),
+      )
+      .map((result) =>
+        filters.maxScore === null
+          ? result
+          : result.filter((x) => wordlist.scores[x] <= filters.maxScore),
+      )
+      .filter(
+        (result) =>
+          filters.minSetCount === null || result.length >= filters.minSetCount,
+      )
+      .filter(
+        (result) =>
+          filters.maxSetCount === null || result.length <= filters.maxSetCount,
+      )
+      .filter((result) => result.length > 1);
+  }
+
+  if (searchMode.type === searchTypes.VALUE) {
+    return results
+      .filter(
+        (result) =>
+          filters.minLength === null || result[0].length >= filters.minLength,
+      )
+      .filter(
+        (result) =>
+          filters.maxLength === null || result[0].length <= filters.maxLength,
+      )
+      .filter(
+        (result) =>
+          filters.minScore === null ||
+          wordlist.scores[result[0]] >= filters.minScore,
+      )
+      .filter(
+        (result) =>
+          filters.maxScore === null ||
+          wordlist.scores[result[0]] <= filters.maxScore,
+      )
+      .filter(
+        (result) => filters.minValue === null || result[1] >= filters.minValue,
+      )
+      .filter(
+        (result) => filters.maxValue === null || result[1] <= filters.maxValue,
+      );
+  }
+
+  return results
+    .filter(
+      (result) =>
+        filters.minLength === null ||
+        result.every((x) => x.length >= filters.minLength),
+    )
+    .filter(
+      (result) =>
+        filters.maxLength === null ||
+        result.every((x) => x.length <= filters.maxLength),
+    )
+    .filter(
+      (result) =>
+        filters.minScore === null ||
+        result.every((x) => wordlist.scores[x] >= filters.minScore),
+    )
+    .filter(
+      (result) =>
+        filters.maxScore === null ||
+        result.every((x) => wordlist.scores[x] <= filters.maxScore),
+    );
 }
 
 export function SearchFilters({

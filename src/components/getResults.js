@@ -26,7 +26,10 @@ export default function getResults(wordlist, searchMode, functionInputs) {
       const results = wordlist.getSets(searchMode.func(...functionInputs));
       return results;
     case searchTypes.VALUE:
-      return wordlist.list.map((word) => [word]);
+      return wordlist.list.map((word) => [
+        word,
+        searchMode.func(...functionInputs)(word),
+      ]);
     default:
       return [];
   }

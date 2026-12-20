@@ -17,7 +17,6 @@ export default function SearchResultsList(props) {
     maxResults,
     wordlist,
     searchMode,
-    functionInputs,
     showFilters,
     filters,
     setFilters,
@@ -212,7 +211,7 @@ export default function SearchResultsList(props) {
                   </div>
                 ))}
               </div>
-            ) : x.length === 1 ? (
+            ) : x.length === 1 || isValue ? (
               <span>{x[0]}</span>
             ) : (
               <span>
@@ -238,14 +237,12 @@ export default function SearchResultsList(props) {
               }
               key={index + 'value'}
             >
-              {searchMode
-                .func(...functionInputs)(x[0])
-                .toFixed(
-                  searchMode.value.includes('average') ||
-                    searchMode.value.includes('standard-deviation')
-                    ? 3
-                    : 0,
-                )}
+              {x[1].toFixed(
+                searchMode.value.includes('average') ||
+                  searchMode.value.includes('standard-deviation')
+                  ? 3
+                  : 0,
+              )}
             </div>
           )}
 
@@ -266,8 +263,13 @@ export default function SearchResultsList(props) {
                     </div>
                   ))}
                 </div>
+              ) : x.length === 1 || isValue ? (
+                <span>{x[0].length}</span>
               ) : (
-                x.map((word) => word.length).join(' / ')
+                <span>
+                  {x[0].length} <span className="pair-divider">{'\u2192'}</span>{' '}
+                  {x[1].length}
+                </span>
               )}
             </span>
           </div>
@@ -303,7 +305,7 @@ export default function SearchResultsList(props) {
                   style={getScoreBackground(x, wordlist)}
                 >
                   <span className="results-score-text">
-                    {x
+                    {(isValue ? x.slice(0, 1) : x)
                       .map((word) =>
                         wordlist.scores[word] === undefined
                           ? '—'
