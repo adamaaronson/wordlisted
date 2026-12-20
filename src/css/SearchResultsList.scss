@@ -153,6 +153,7 @@ $table-padding: 8px;
   line-height: 1em;
   font-variant-numeric: tabular-nums;
   text-align: left;
+  font-family: inherit;
 
   &:focus {
     outline: none;

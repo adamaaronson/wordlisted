@@ -162,13 +162,6 @@ export default class Wordlist {
         map.set(mapWord, [word]);
       }
     }
-    return [
-      ...map
-        .values()
-        .filter((set) => set.length > 1)
-        .map((set) =>
-          set.toSorted((a, b) => a.length - b.length || a.localeCompare(b)),
-        ),
-    ];
+    return [...map.values().filter((set) => set.length > 1)];
   }
 }
