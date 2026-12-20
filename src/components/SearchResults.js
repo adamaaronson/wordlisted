@@ -6,6 +6,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faClose } from '@fortawesome/free-solid-svg-icons';
 import { filterResults } from './SearchFilters';
 import sorts from '../js/resultsorts';
+import searchTypes from '../js/searchtypes';
 
 const EMPTY_FILTERS = {
   minLength: null,
@@ -54,6 +55,29 @@ function SearchResults(props) {
   ) {
     setPrev({ results, sortOrder, sortReverse, filters });
     setFirstIndex(0);
+  }
+
+  const showScores = !results.every((result) =>
+    result.every((word) => wordlist.scores[word] === undefined),
+  );
+  let isSets = searchMode.type === searchTypes.SETS;
+  let isValue = searchMode.type === searchTypes.VALUE;
+
+  if (!showScores && (filters.minScore !== null || filters.maxScore !== null)) {
+    setFilters((filters) => ({ ...filters, minScore: null, maxScore: null }));
+  }
+  if (
+    !isSets &&
+    (filters.minSetCount !== null || filters.maxSetCount !== null)
+  ) {
+    setFilters((filters) => ({
+      ...filters,
+      minSetCount: null,
+      maxSetCount: null,
+    }));
+  }
+  if (!isValue && (filters.minValue !== null || filters.maxValue !== null)) {
+    setFilters((filters) => ({ ...filters, minValue: null, maxValue: null }));
   }
 
   function jumpToTop() {
@@ -118,10 +142,6 @@ function SearchResults(props) {
     document.body.appendChild(element);
     element.click();
   }
-
-  const showScores = !results.every((result) =>
-    result.every((word) => wordlist.scores[word] === undefined),
-  );
 
   return (
     <div className="search-results">
