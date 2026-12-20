@@ -1,12 +1,35 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import '../css/SearchModeMenu.scss';
 import SearchModeModal from './SearchModeModal.js';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars } from '@fortawesome/free-solid-svg-icons';
+import searchModes from '../js/searchmodes.js';
+import searchTypes from '../js/searchtypes.js';
+import getResults from './getResults.js';
 
 export default function SearchModeMenu(props) {
   const { wordlist, onSearchModeChange, searchMode } = props;
   const [showingModal, setShowingModal] = useState(false);
+
+  const searchModeCounts = useMemo(() => {
+    const counts = {};
+
+    if (wordlist.list.length >= 10000) return counts;
+
+    searchModes.forEach((searchModeCategory) => {
+      searchModeCategory.options.forEach((option) => {
+        if (
+          option.fields.length === 0 &&
+          option.type !== searchTypes.VALUE &&
+          option.type !== searchTypes.MULTIPAIRS
+        ) {
+          counts[option.value] = getResults(wordlist, option, []).length;
+        }
+      });
+    });
+
+    return counts;
+  }, [wordlist]);
 
   return (
     <div className="search-mode-wrapper">
@@ -37,7 +60,7 @@ export default function SearchModeMenu(props) {
       >
         {showingModal && (
           <SearchModeModal
-            wordlist={wordlist}
+            searchModeCounts={searchModeCounts}
             onSearchModeChange={onSearchModeChange}
             searchMode={searchMode}
             setShowingModal={setShowingModal}
