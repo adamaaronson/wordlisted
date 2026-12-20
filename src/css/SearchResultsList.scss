@@ -171,4 +171,8 @@ $table-padding: 8px;
   }
   -moz-appearance: textfield;
   appearance: textfield;
+
+  &.invalid {
+    background-color: #ffaaaa;
+  }
 }
