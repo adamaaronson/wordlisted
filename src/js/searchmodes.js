@@ -982,6 +982,40 @@ const searchModes = [
         func: () => (x) => Wordplay.getLongestAlphabeticalSubsequence(x),
       },
       {
+        value: 'reverse-alphabet-run',
+        label: 'Reverse alphabet run',
+        desc: 'Length of the longest reverse alphabet run found consecutively in each word, e.g. FEDORA is 3 (FED)',
+        fields: [],
+        type: searchTypes.STATS,
+        func: () => (x) => Wordplay.getLongestAlphabetRun(Wordplay.reverse(x)),
+      },
+      {
+        value: 'reverse-alphabet-joey',
+        label: 'Reverse alphabet joey',
+        desc: 'Length of the longest reverse alphabet run found not necessarily consecutively in each word, e.g. POLYNOMIAL is 5 (PONML)',
+        fields: [],
+        type: searchTypes.STATS,
+        func: () => (x) => Wordplay.getLongestAlphabetJoey(Wordplay.reverse(x)),
+      },
+      {
+        value: 'reverse-alphabetical-substring',
+        label: 'Reverse alphabetical substring',
+        desc: 'Most distinct consecutive letters in reverse alphabetical order in each word, e.g. ELECTRONICALLY is 7 (TRONICA)',
+        fields: [],
+        type: searchTypes.STATS,
+        func: () => (x) =>
+          Wordplay.getLongestAlphabeticalSubstring(Wordplay.reverse(x)),
+      },
+      {
+        value: 'reverse-alphabetical-subsequence',
+        label: 'Reverse alphabetical subsequence',
+        desc: 'Most distinct not necessarily consecutive letters in reverse alphabetical order in each word, e.g. COUNTERINTELLIGENCE is 9 (UTRNLIGEC)',
+        fields: [],
+        type: searchTypes.STATS,
+        func: () => (x) =>
+          Wordplay.getLongestAlphabeticalSubsequence(Wordplay.reverse(x)),
+      },
+      {
         value: 'palindromic-substring',
         label: 'Palindromic substring',
         desc: 'Length of the longest palindromic substring found consecutively in each word, e.g. SENSUOUSNESS is 11 (SENSUOUSNES)',
@@ -1008,7 +1042,7 @@ const searchModes = [
       {
         value: 'regex-count',
         label: 'Regex count',
-        desc: "Each word's number of matches for the given regex pattern, e.g. <code>(.)\\1</code> yields 3 for BOOKKEEPER (OOKKEE)",
+        desc: "Each word's number of matches for the given regex pattern, e.g. <code>(.)\\1</code> yields 3 for COMMITTEE (MM, TT, EE)",
         fields: ['Regex'],
         type: searchTypes.STATS,
         func: (regex) => (x) => Wordplay.getRegexCount(x, regex),
