@@ -19,7 +19,7 @@ import getResults from './getResults.js';
 import searchTypes from '../js/searchtypes.js';
 
 const DICTIONARY_NAME = 'English dictionary';
-const DEBUG = false;
+const DEBUG = true;
 
 export default class SearchArea extends Component {
   constructor(props) {

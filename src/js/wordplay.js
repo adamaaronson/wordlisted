@@ -782,6 +782,7 @@ export default class Wordplay {
   }
 
   static getAlphabetStandardDeviation(word) {
+    word = this.removeDiacritics(word);
     return this.populationStandardDeviation(
       Array.from(word, (char) => char.charCodeAt(0)),
       true,
@@ -830,6 +831,98 @@ export default class Wordplay {
       longest = Math.max(longest, right - left - 1);
     }
 
+    return longest;
+  }
+
+  static getLongestAlphabetRun(word) {
+    let longest = 0;
+    let run = 0;
+    for (let i = 0; i < word.length; i++) {
+      run = word.charCodeAt(i) === word.charCodeAt(i - 1) + 1 ? run + 1 : 1;
+      longest = Math.max(longest, run);
+    }
+    return longest;
+  }
+
+  static getLongestAlphabetJoey(word) {
+    const runs = new Map();
+    for (let i = 0; i < word.length; i++) {
+      const c = word.charCodeAt(i);
+      runs.set(c, (runs.get(c - 1) ?? 0) + 1);
+    }
+    return Math.max(0, ...runs.values());
+  }
+
+  static getLongestAlphabetAnagram(word) {
+    let longest = 0;
+    for (let i = 0; i < word.length; i++) {
+      const seen = new Set();
+      let min = Infinity;
+      let max = -Infinity;
+      for (let j = i; j < word.length; j++) {
+        const c = word.charCodeAt(j);
+        if (seen.has(c)) break;
+        seen.add(c);
+        min = Math.min(min, c);
+        max = Math.max(max, c);
+        if (max - min === seen.size - 1) {
+          longest = Math.max(longest, seen.size);
+        }
+      }
+    }
+    return longest;
+  }
+
+  static getLongestAlphabetRequiredLetters(word) {
+    const codes = new Set(Array.from(word, (char) => char.charCodeAt(0)));
+    let longest = 0;
+    for (const c of codes) {
+      let end = c;
+      while (codes.has(end)) end++;
+      longest = Math.max(longest, end - c);
+    }
+    return longest;
+  }
+
+  static getLongestAlphabeticalSubstring(word) {
+    let longest = 0;
+    let run = 0;
+    for (let i = 0; i < word.length; i++) {
+      run = word[i] > word[i - 1] ? run + 1 : 1;
+      longest = Math.max(longest, run);
+    }
+    return longest;
+  }
+
+  static getLongestAlphabeticalSubsequence(word) {
+    const lengths = [];
+    for (let i = 0; i < word.length; i++) {
+      lengths[i] = 1;
+      for (let j = 0; j < i; j++) {
+        if (word[j] < word[i]) {
+          lengths[i] = Math.max(lengths[i], lengths[j] + 1);
+        }
+      }
+    }
+    return Math.max(0, ...lengths);
+  }
+
+  static getLongestAlphabetLetterBank(word) {
+    let longest = 0;
+    for (let i = 0; i < word.length; i++) {
+      const seen = new Set();
+      let min = Infinity;
+      let max = -Infinity;
+      for (let j = i; j < word.length; j++) {
+        const c = word.charCodeAt(j);
+        seen.add(c);
+        min = Math.min(min, c);
+        max = Math.max(max, c);
+        if (max - min === seen.size - 1) {
+          longest = Math.max(longest, j - i + 1);
+        }
+      }
+    }
     return longest;
   }
 }
