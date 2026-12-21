@@ -1,14 +1,14 @@
 {
   "files": {
     "main.css": "./static/css/main.b0efddc7.css",
-    "main.js": "./static/js/main.af0fbcfa.js",
+    "main.js": "./static/js/main.ec2fe6d1.js",
     "static/media/icon-dictionary.png": "./static/media/icon-dictionary.02de8bbcfb2b673bbf25.png",
     "index.html": "./index.html",
     "main.b0efddc7.css.map": "./static/css/main.b0efddc7.css.map",
-    "main.af0fbcfa.js.map": "./static/js/main.af0fbcfa.js.map"
+    "main.ec2fe6d1.js.map": "./static/js/main.ec2fe6d1.js.map"
   },
   "entrypoints": [
     "static/css/main.b0efddc7.css",
-    "static/js/main.af0fbcfa.js"
+    "static/js/main.ec2fe6d1.js"
   ]
 }
