@@ -23,12 +23,10 @@
 
 .download-results-button-wrapper {
   display: flex;
+  flex-flow: row wrap;
   gap: 15px;
   justify-content: center;
   text-align: center;
-}
-
-.download-results-button {
   margin-top: 10px;
   margin-bottom: 10px;
 }
