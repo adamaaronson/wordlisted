@@ -61,7 +61,7 @@ function SearchResults(props) {
     result.every((word) => wordlist.scores[word] === undefined),
   );
   let isSets = searchMode.type === searchTypes.SETS;
-  let isValue = searchMode.type === searchTypes.VALUE;
+  let isStats = searchMode.type === searchTypes.STATS;
 
   if (!showScores && (filters.minScore !== null || filters.maxScore !== null)) {
     setFilters((filters) => ({ ...filters, minScore: null, maxScore: null }));
@@ -76,7 +76,7 @@ function SearchResults(props) {
       maxSetCount: null,
     }));
   }
-  if (!isValue && (filters.minValue !== null || filters.maxValue !== null)) {
+  if (!isStats && (filters.minValue !== null || filters.maxValue !== null)) {
     setFilters((filters) => ({ ...filters, minValue: null, maxValue: null }));
   }
 

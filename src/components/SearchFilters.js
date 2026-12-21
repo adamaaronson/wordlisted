@@ -35,7 +35,7 @@ export function filterResults(results, filters, wordlist, searchMode) {
       .filter((result) => result.length > 1);
   }
 
-  if (searchMode.type === searchTypes.VALUE) {
+  if (searchMode.type === searchTypes.STATS) {
     return results
       .filter(
         (result) =>

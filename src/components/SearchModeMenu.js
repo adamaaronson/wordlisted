@@ -18,7 +18,7 @@ export default function SearchModeMenu(props) {
 
     searchModes.forEach((searchModeCategory) => {
       searchModeCategory.options.forEach((option) => {
-        if (option.fields.length === 0 && option.type !== searchTypes.VALUE) {
+        if (option.fields.length === 0 && option.type !== searchTypes.STATS) {
           counts[option.value] = getResults(wordlist, option, []).length;
         }
       });

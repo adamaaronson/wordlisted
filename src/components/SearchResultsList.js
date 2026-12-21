@@ -44,10 +44,10 @@ export default function SearchResultsList(props) {
   }
 
   let isSets = searchMode.type === searchTypes.SETS;
-  let isValue = searchMode.type === searchTypes.VALUE;
+  let isStats = searchMode.type === searchTypes.STATS;
 
   let resultsStyle = {
-    gridTemplateColumns: `auto 1fr auto${isSets || isValue ? ' auto' : ''}${showScores ? ' auto' : ''}`,
+    gridTemplateColumns: `auto 1fr auto${isSets || isStats ? ' auto' : ''}${showScores ? ' auto' : ''}`,
   };
 
   return (
@@ -87,20 +87,20 @@ export default function SearchResultsList(props) {
         </div>
       )}
 
-      {isValue && (
+      {isStats && (
         <div className={'results-list-header results-set-count-header'}>
           <button
             className="sort-results-button sort-by-length linky-button"
-            onClick={() => updateSort(sorts.VALUE)}
+            onClick={() => updateSort(sorts.STATS)}
           >
             <FontAwesomeIcon
               icon={faCaretDown}
               className={
                 'sort-results-arrow left-arrow ' +
-                getSortArrowClasses(sorts.VALUE)
+                getSortArrowClasses(sorts.STATS)
               }
             />
-            <span className="sort-results-text">Value</span>
+            <span className="sort-results-text">Stat</span>
           </button>
         </div>
       )}
@@ -162,7 +162,7 @@ export default function SearchResultsList(props) {
               className="set-count-filters"
             />
           )}
-          {isValue && (
+          {isStats && (
             <SearchFilters
               minKey="minValue"
               maxKey="maxValue"
@@ -211,7 +211,7 @@ export default function SearchResultsList(props) {
                   </div>
                 ))}
               </div>
-            ) : x.length === 1 || isValue ? (
+            ) : x.length === 1 || isStats ? (
               <span>{x[0]}</span>
             ) : (
               <span>
@@ -230,12 +230,12 @@ export default function SearchResultsList(props) {
               {x.length}
             </div>
           )}
-          {isValue && (
+          {isStats && (
             <div
               className={
                 'results-set-count' + (index % 2 ? ' even-result' : '')
               }
-              key={index + 'value'}
+              key={index + 'stats'}
             >
               {x[1].toFixed(
                 searchMode.value.includes('average') ||
@@ -263,7 +263,7 @@ export default function SearchResultsList(props) {
                     </div>
                   ))}
                 </div>
-              ) : x.length === 1 || isValue ? (
+              ) : x.length === 1 || isStats ? (
                 <span>{x[0].length}</span>
               ) : (
                 <span>
@@ -305,7 +305,7 @@ export default function SearchResultsList(props) {
                   style={getScoreBackground(x, wordlist)}
                 >
                   <span className="results-score-text">
-                    {(isValue ? x.slice(0, 1) : x)
+                    {(isStats ? x.slice(0, 1) : x)
                       .map((word) =>
                         wordlist.scores[word] === undefined
                           ? '—'

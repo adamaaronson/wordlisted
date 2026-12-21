@@ -891,14 +891,14 @@ const searchModes = [
     ],
   },
   {
-    label: 'Values',
+    label: 'Stats',
     options: [
       {
         value: 'scrabble-value',
         label: 'Scrabble value',
         desc: "Each word's total Scrabble value, e.g. ZOO is 12",
         fields: [],
-        type: searchTypes.VALUE,
+        type: searchTypes.STATS,
         func: () => (x) => Wordplay.getScrabbleScore(x),
       },
       {
@@ -906,7 +906,7 @@ const searchModes = [
         label: 'Average Scrabble value',
         desc: "Each word's average Scrabble value, e.g. ZOO is 4",
         fields: [],
-        type: searchTypes.VALUE,
+        type: searchTypes.STATS,
         func: () => (x) => Wordplay.getScrabbleScore(x) / x.length,
       },
       {
@@ -914,7 +914,7 @@ const searchModes = [
         label: 'Word points',
         desc: "Each word's total word points, where A is 1 and Z is 26, e.g. CAB is 6",
         fields: [],
-        type: searchTypes.VALUE,
+        type: searchTypes.STATS,
         func: () => (x) => Wordplay.getWordScore(x),
       },
       {
@@ -922,7 +922,7 @@ const searchModes = [
         label: 'Average word points',
         desc: "Each word's average word points, where A is 1 and Z is 26, e.g. CAB is 2",
         fields: [],
-        type: searchTypes.VALUE,
+        type: searchTypes.STATS,
         func: () => (x) => Wordplay.getWordScore(x) / x.length,
       },
       {
@@ -930,15 +930,31 @@ const searchModes = [
         label: 'Alphabet standard deviation',
         desc: "Each word's standard deviation of letter position in the alphabet, e.g. TUTU is 0.5",
         fields: [],
-        type: searchTypes.VALUE,
+        type: searchTypes.STATS,
         func: () => (x) => Wordplay.getAlphabetStandardDeviation(x),
+      },
+      {
+        value: 'longest-palindromic-substring',
+        label: 'Longest palindromic substring',
+        desc: 'Length of the longest palindromic substring found consecutively in each word, e.g. SENSUOUSNESS is 11',
+        fields: [],
+        type: searchTypes.STATS,
+        func: () => (x) => Wordplay.getLongestPalindromicSubstring(x),
+      },
+      {
+        value: 'longest-palindromic-subsequence',
+        label: 'Longest palindromic subsequence',
+        desc: 'Length of the longest palindromic sequence of not necessarily consecutive letters in each word, e.g. MACADAM is 5',
+        fields: [],
+        type: searchTypes.STATS,
+        func: () => (x) => Wordplay.getLongestPalindromicSubsequence(x),
       },
       {
         value: 'regex-count',
         label: 'Regex count',
         desc: "Each word's number of matches for the given regex pattern, e.g. <code>(.)\\1</code> yields 3 for BOOKKEEPER",
         fields: ['Regex'],
-        type: searchTypes.VALUE,
+        type: searchTypes.STATS,
         func: (regex) => (x) => Wordplay.getRegexCount(x, regex),
       },
     ],

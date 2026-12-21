@@ -797,4 +797,39 @@ export default class Wordplay {
     }
     return [...substrings];
   }
+
+  static getLongestPalindromicSubsequence(word) {
+    const row = new Array(word.length).fill(0);
+
+    for (let i = word.length - 1; i >= 0; i--) {
+      let diagonal = 0;
+      row[i] = 1;
+      for (let j = i + 1; j < word.length; j++) {
+        const below = row[j];
+        row[j] =
+          word[i] === word[j] ? diagonal + 2 : Math.max(below, row[j - 1]);
+        diagonal = below;
+      }
+    }
+
+    return word.length ? row[word.length - 1] : 0;
+  }
+
+  static getLongestPalindromicSubstring(word) {
+    let longest = 0;
+
+    for (let center = 0; center < 2 * word.length - 1; center++) {
+      let left = Math.floor(center / 2);
+      let right = Math.ceil(center / 2);
+
+      while (left >= 0 && right < word.length && word[left] === word[right]) {
+        left--;
+        right++;
+      }
+
+      longest = Math.max(longest, right - left - 1);
+    }
+
+    return longest;
+  }
 }

@@ -312,7 +312,7 @@ export default class SearchArea extends Component {
         });
       } else if (sortOrder === sorts.COUNT) {
         newResults.sort((a, b) => b.length - a.length);
-      } else if (sortOrder === sorts.VALUE) {
+      } else if (sortOrder === sorts.STATS) {
         newResults.sort((a, b) => b[1] - a[1]);
       }
 
