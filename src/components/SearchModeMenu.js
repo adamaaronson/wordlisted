@@ -14,15 +14,11 @@ export default function SearchModeMenu(props) {
   const searchModeCounts = useMemo(() => {
     const counts = {};
 
-    if (wordlist.list.length >= 10000) return counts;
+    if (wordlist.list.length >= 15000) return counts;
 
     searchModes.forEach((searchModeCategory) => {
       searchModeCategory.options.forEach((option) => {
-        if (
-          option.fields.length === 0 &&
-          option.type !== searchTypes.VALUE &&
-          option.type !== searchTypes.MULTIPAIRS
-        ) {
+        if (option.fields.length === 0 && option.type !== searchTypes.VALUE) {
           counts[option.value] = getResults(wordlist, option, []).length;
         }
       });
