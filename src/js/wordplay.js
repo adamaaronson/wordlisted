@@ -59,9 +59,8 @@ export default class Wordplay {
 
   // returns number of regex matches in word
   static getRegexCount(word, regex) {
-    var caseInsensitiveRegex;
-    caseInsensitiveRegex = new RegExp(`(?=(${regex}))`, 'gi');
-    return (word.match(caseInsensitiveRegex) || []).length;
+    const re = new RegExp(`(?=${regex})`, 'gi');
+    return (word.match(re) || []).length;
   }
 
   // returns whether the input is a valid simple pattern
