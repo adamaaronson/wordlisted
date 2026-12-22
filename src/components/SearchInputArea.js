@@ -26,45 +26,47 @@ export default class SearchInputArea extends Component {
   render() {
     return (
       <form onSubmit={this.props.onSubmit} id="input-form">
-        <div className="search-input-area">
-          {this.props.searchMode.fields.map((field) => (
-            <label
-              className="search-input-row"
-              htmlFor={
-                'search-inputs-' + this.props.searchMode.id + '-' + field
-              }
-              key={'row-' + field}
-            >
+        {this.props.searchMode.fields.length > 0 && (
+          <div className="search-input-area">
+            {this.props.searchMode.fields.map((field) => (
               <label
-                className="search-field-label"
+                className="search-input-row"
                 htmlFor={
                   'search-inputs-' + this.props.searchMode.id + '-' + field
                 }
-                key={'label-' + field}
+                key={'row-' + field}
               >
-                {field}:
+                <label
+                  className="search-field-label"
+                  htmlFor={
+                    'search-inputs-' + this.props.searchMode.id + '-' + field
+                  }
+                  key={'label-' + field}
+                >
+                  {field}:
+                </label>
+                <input
+                  name={field}
+                  id={'search-inputs-' + this.props.searchMode.id + '-' + field}
+                  type="text"
+                  className="search-input-field"
+                  key={'input-' + this.props.searchMode.id + '-' + field}
+                  onChange={this.handleInputChange}
+                ></input>
               </label>
-              <input
-                name={field}
-                id={'search-inputs-' + this.props.searchMode.id + '-' + field}
-                type="text"
-                className="search-input-field"
-                key={'input-' + this.props.searchMode.id + '-' + field}
-                onChange={this.handleInputChange}
-              ></input>
-            </label>
-          ))}
+            ))}
 
-          {this.props.submitError && (
-            <div className="error-message">
-              <FontAwesomeIcon
-                icon={faExclamationTriangle}
-                className="error-icon"
-              />
-              <span>It seems there was an error in your input!</span>
-            </div>
-          )}
-        </div>
+            {this.props.submitError && (
+              <div className="error-message">
+                <FontAwesomeIcon
+                  icon={faExclamationTriangle}
+                  className="error-icon"
+                />
+                <span>It seems there was an error in your input!</span>
+              </div>
+            )}
+          </div>
+        )}
 
         <button
           className="search-button nice-button"

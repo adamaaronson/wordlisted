@@ -1,10 +1,9 @@
-@import "App.scss";
+@import 'App.scss';
 
 .search-input-area {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: $spacer * 0.75;
   margin-bottom: $spacer * 0.75;
 }
 
@@ -44,7 +43,7 @@
 }
 
 .error-message {
-  &>* {
+  & > * {
     color: $error-color;
     text-align: center;
   }

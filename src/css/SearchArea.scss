@@ -1,9 +1,15 @@
-@import "App.scss";
+@import 'App.scss';
 
 .search-body-box,
 .search-results-box {
   position: relative;
   padding: $spacer ($spacer * 1.5);
+}
+
+.search-body-box {
+  display: flex;
+  flex-direction: column;
+  gap: $spacer * 0.75;
 }
 
 .search-curtain {
