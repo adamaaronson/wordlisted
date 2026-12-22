@@ -809,6 +809,14 @@ const searchModes = [
         func: () => (x) => Wordplay.usesLettersFrom(x, 'ABCDEFGJLMNQRSWZ'),
       },
       {
+        value: 'tetromino-letters',
+        label: 'Tetromino letters',
+        desc: 'Words spelled with IJLOSTZ, the tetromino letters, e.g. SOLOISTS',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.usesLettersFrom(x, 'IJLOSTZ'),
+      },
+      {
         value: 'element-symbols',
         label: 'Element symbols',
         desc: 'Words spelled with element symbols, e.g. NoNRePReSeNTaTiONaLiSmS',
