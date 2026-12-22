@@ -29,6 +29,11 @@ export default function SearchModeModal(props) {
     }))
     .filter((searchModeCategory) => searchModeCategory.options.length > 0);
 
+  const numVisibleSearchModes = visibleSearchModes.reduce(
+    (sum, searchModeCategory) => sum + searchModeCategory.options.length,
+    0,
+  );
+
   const selectSearchMode = (mode) => {
     onSearchModeChange(mode);
     setShowingModal(false);
@@ -64,6 +69,10 @@ export default function SearchModeModal(props) {
             onKeyDown={handleKeyDown}
             onChange={(e) => setSearchModeFilter(e.target.value)}
           />
+          <span className="search-mode-count">
+            {numVisibleSearchModes} search mode
+            {numVisibleSearchModes === 1 ? '' : 's'}
+          </span>
         </div>
       </div>
       <div className="search-mode-categories">

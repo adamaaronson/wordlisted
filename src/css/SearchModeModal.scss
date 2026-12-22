@@ -20,17 +20,25 @@
   padding: 5px;
   border-radius: 3px;
   margin-inline: 25px;
+  display: flex;
+  gap: 5px;
+  padding-right: 10px;
+  font-size: 16px;
 
   input {
     appearance: none;
     background: none;
     outline: none;
     border: none;
-    margin-left: 5px;
     font-family: inherit;
     color: $white;
-    width: calc(100% - 2em);
+    flex: 1;
     font-size: 16px;
+    min-width: 0;
+  }
+
+  .search-mode-count {
+    white-space: nowrap;
   }
 }
 
