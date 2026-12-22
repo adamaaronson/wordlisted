@@ -4,9 +4,8 @@
   border-radius: 10px;
   background-color: $dark-gray;
   height: calc(100dvh - 2 * $spacer);
-  width: 100vw;
+  width: calc(100vw - 0.5 * $spacer);
   max-width: 400px;
-  margin: $spacer;
   display: flex;
   flex-direction: column;
 }
