@@ -154,6 +154,15 @@ const searchModes = [
         func: (word, num) => (x) => Wordplay.isDistance(x, word, parseInt(num)),
       },
       {
+        value: 'hidden-letter-changes',
+        label: 'Hidden letter changes',
+        desc: 'Words that contain the given word with a certain number of letters changed, e.g. PANDA with 1 yields PAYDAY',
+        fields: ['Word', 'Number of changes'],
+        type: searchTypes.SINGLE,
+        func: (word, num) => (x) =>
+          Wordplay.isHiddenLetterChanges(x, word, num),
+      },
+      {
         value: 'consonantcy',
         label: 'Consonantcy',
         desc: 'Words with the same consonants in the same order as the given word, e.g. AMONG US yields MONGOOSE',

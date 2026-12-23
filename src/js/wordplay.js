@@ -380,6 +380,16 @@ export default class Wordplay {
     return false;
   }
 
+  static isHiddenLetterChanges(word, contains, num) {
+    num = parseInt(num);
+    for (let i = 0; i <= word.length - contains.length; i++) {
+      if (this.isDistance(word.slice(i, i + contains.length), contains, num)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   // returns word when swap1 and swap2 are swapped
   static letterSwap(word, swap1, swap2) {
     if (!word.includes(swap1) || !word.includes(swap2)) {
