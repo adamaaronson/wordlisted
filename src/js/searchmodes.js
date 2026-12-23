@@ -183,7 +183,7 @@ const searchModes = [
         desc: 'Words contained in the given word, e.g. DEVELOPER yields ELOPE',
         fields: ['Word'],
         type: searchTypes.SINGLE,
-        func: (word) => (x) => word.includes(x),
+        func: (word) => (x) => Wordplay.cleanWord(word).includes(x),
       },
     ],
   },
