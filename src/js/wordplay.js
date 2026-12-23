@@ -603,6 +603,9 @@ export default class Wordplay {
   }
 
   static isAlphabetZigZag(word) {
+    if (word.length < 3) {
+      return false;
+    }
     for (let i = 0; i < word.length - 2; i++) {
       const a = word.charCodeAt(i);
       const b = word.charCodeAt(i + 1);
@@ -794,6 +797,22 @@ export default class Wordplay {
       for (let j = i + 1; j < word.length + 1; j++) {
         substrings.add(word.slice(i, j));
       }
+    }
+    return [...substrings];
+  }
+
+  static getPrefixes(word) {
+    const substrings = new Set();
+    for (let i = 1; i <= word.length; i++) {
+      substrings.add(word.slice(0, i));
+    }
+    return [...substrings];
+  }
+
+  static getSuffixes(word) {
+    const substrings = new Set();
+    for (let i = 0; i < word.length; i++) {
+      substrings.add(word.slice(i));
     }
     return [...substrings];
   }
