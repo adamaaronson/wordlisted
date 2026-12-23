@@ -106,16 +106,16 @@ const searchModes = [
     label: 'Letter patterns',
     options: [
       {
-        value: 'kangaroo-word',
-        label: 'Kangaroo word',
+        value: 'kangaroo-words',
+        label: 'Kangaroo words',
         desc: 'Words that contain the letters of the given word in order, but not necessarily consecutively, e.g. RAUCOUS yields RAMBUNCTIOUS',
         fields: ['Word'],
         type: searchTypes.SINGLE,
         func: (word) => (x) => Wordplay.isSpread(word, x),
       },
       {
-        value: 'joey-word',
-        label: 'Joey word',
+        value: 'joey-words',
+        label: 'Joey words',
         desc: 'Words contained in the letters of the given word in order, but not necessarily consecutively, e.g. MASCULINE yields MALE',
         fields: ['Word'],
         type: searchTypes.SINGLE,
@@ -178,8 +178,8 @@ const searchModes = [
         func: (word) => (x) => Wordplay.areCryptograms(x, word),
       },
       {
-        value: 'superstring',
-        label: 'Superstring',
+        value: 'words-contained',
+        label: 'Words contained',
         desc: 'Words contained in the given word, e.g. DEVELOPER yields ELOPE',
         fields: ['Word'],
         type: searchTypes.SINGLE,
