@@ -655,7 +655,7 @@ const searchModes = [
     ],
   },
   {
-    label: 'Neat pairs',
+    label: 'Related words',
     options: [
       {
         value: 'semordnilaps',
@@ -721,6 +721,31 @@ const searchModes = [
         fields: [],
         type: searchTypes.PAIRS,
         func: () => (x) => Wordplay.atbashCipher(x),
+      },
+      {
+        value: 'odd-alternating-letters',
+        label: 'Odd alternating letters',
+        desc: "Pairs of words where one word's odd-numbered letters spell the other word, e.g. STEADFASTNESS → SEDATES",
+        fields: [],
+        type: searchTypes.PAIRS,
+        func: () => (x) => Wordplay.getOddAlternatingLetters(x),
+      },
+      {
+        value: 'even-alternating-letters',
+        label: 'Even alternating letters',
+        desc: "Pairs of words where one word's even-numbered letters spell the other word, e.g. ALTERNATIONS → LENTOS",
+        fields: [],
+        type: searchTypes.PAIRS,
+        func: () => (x) => Wordplay.getEvenAlternatingLetters(x),
+      },
+      {
+        value: 'both-alternating-letters',
+        label: 'Both alternating letters',
+        desc: "Trios of words where a word's odd-numbered letters spell one word and its even-numbered letters spell another, e.g. TRIENNIALLY → TINILY → RENAL",
+        fields: [],
+        type: searchTypes.PAIRSWITHSET,
+        func: (wordset) => (x) =>
+          Wordplay.getBothAlternatingLetters(x, wordset),
       },
     ],
   },

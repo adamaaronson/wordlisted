@@ -20,11 +20,14 @@ export default function getResults(wordlist, searchMode, functionInputs) {
         .map((pair) => [pair.word1, pair.word2]);
     case searchTypes.WITHSET:
       return wordlist
-        .getWordsWithSet(searchMode.func(...functionInputs, wordlist.set))
+        .getWords(searchMode.func(...functionInputs, wordlist.set))
         .map((x) => [x]);
+    case searchTypes.PAIRSWITHSET:
+      return wordlist.list
+        .map((word) => searchMode.func(...functionInputs, wordlist.set)(word))
+        .filter((result) => result.length > 0);
     case searchTypes.SETS:
-      const results = wordlist.getSets(searchMode.func(...functionInputs));
-      return results;
+      return wordlist.getSets(searchMode.func(...functionInputs));
     case searchTypes.STATS:
       return wordlist.list.map((word) => [
         word,

@@ -983,4 +983,21 @@ export default class Wordplay {
 
     return [...possibilities];
   }
+
+  static getOddAlternatingLetters(word) {
+    return [...word].filter((_, i) => i % 2 === 0).join('');
+  }
+
+  static getEvenAlternatingLetters(word) {
+    return [...word].filter((_, i) => i % 2 === 1).join('');
+  }
+
+  static getBothAlternatingLetters(word, wordset) {
+    const odds = this.getOddAlternatingLetters(word);
+    const evens = this.getEvenAlternatingLetters(word);
+    if (wordset.has(odds) && wordset.has(evens)) {
+      return [word, odds, evens];
+    }
+    return [];
+  }
 }

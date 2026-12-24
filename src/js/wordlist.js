@@ -76,15 +76,7 @@ export default class Wordlist {
 
   // returns array of words in the wordlist such that func(word) is true
   getWords(func) {
-    var resultWords = [];
-
-    for (const word of this.list) {
-      if (func(word)) {
-        resultWords.push(word);
-      }
-    }
-
-    return resultWords;
+    return this.list.filter((word) => func(word));
   }
 
   // returns {word, func(word)} object
@@ -143,11 +135,6 @@ export default class Wordlist {
     }
 
     return resultPairs;
-  }
-
-  // returns array of words in the wordlist such that func(word, this.set) is true
-  getWordsWithSet(func) {
-    return this.list.filter((word) => func(word, this.set));
   }
 
   // returns sets of words in the wordlist such that func(word) is the same for

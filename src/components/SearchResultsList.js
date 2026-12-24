@@ -215,7 +215,16 @@ export default function SearchResultsList(props) {
               <span>{x[0]}</span>
             ) : (
               <span>
-                {x[0]} <span className="pair-divider">{'\u2192'}</span> {x[1]}
+                {x.map((value, index) => (
+                  <span key={`${value}${index}`}>
+                    {index > 0 && (
+                      <>
+                        <span className="pair-divider">{'\u2192'}</span>{' '}
+                      </>
+                    )}
+                    {value}{' '}
+                  </span>
+                ))}
               </span>
             )}
           </div>
@@ -267,8 +276,16 @@ export default function SearchResultsList(props) {
                 <span>{x[0].length}</span>
               ) : (
                 <span>
-                  {x[0].length} <span className="pair-divider">{'\u2192'}</span>{' '}
-                  {x[1].length}
+                  {x.map((value, index) => (
+                    <span key={`${value}${index}`}>
+                      {index > 0 && (
+                        <>
+                          <span className="pair-divider">{'\u2192'}</span>{' '}
+                        </>
+                      )}
+                      {value.length}{' '}
+                    </span>
+                  ))}
                 </span>
               )}
             </span>

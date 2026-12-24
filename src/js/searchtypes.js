@@ -4,8 +4,9 @@ const searchTypes = {
   MULTIPAIRS: 2,
   MAPPAIRS: 3,
   WITHSET: 4,
-  SETS: 5,
-  VALUE: 6,
+  PAIRSWITHSET: 5,
+  SETS: 6,
+  VALUE: 7,
 };
 
 export default searchTypes;
