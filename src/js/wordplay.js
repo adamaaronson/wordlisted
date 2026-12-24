@@ -233,6 +233,19 @@ export default class Wordplay {
     );
   }
 
+  // returns whether word is an interrupted palindrome
+  static isInterruptedPalindrome(word) {
+    if (this.isPalindrome(word)) {
+      return false;
+    }
+    for (let i = 1; i < word.length - 1; i++) {
+      if (this.isPalindrome(word.slice(0, i) + word.slice(i + 1))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   // returns reversed word if alphabetically greater, or nothing otherwise
   static getSemordnilap(word) {
     var reversed = this.reverse(word);

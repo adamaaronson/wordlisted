@@ -491,6 +491,14 @@ const searchModes = [
         func: () => (x) => Wordplay.isPalindrome(x.slice(1)),
       },
       {
+        value: 'interrupted-palindromes',
+        label: 'Interrupted palindromes',
+        desc: 'Words spelled the same forward and backward if you remove one interior letter, e.g. NONILLION',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isInterruptedPalindrome(x),
+      },
+      {
         value: 'isograms',
         label: 'Isograms',
         desc: 'Words containing no repeating letters, e.g. UNCOPYRIGHTABLE',
