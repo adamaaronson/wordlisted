@@ -499,6 +499,14 @@ const searchModes = [
         func: () => (x) => Wordplay.isInterruptedPalindrome(x),
       },
       {
+        value: 'anagrammed-palindromes',
+        label: 'Anagrammed palindromes',
+        desc: 'Words whose letters can be rearranged to be spelled the same forward and backward, e.g. DISINTERESTEDNESS',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isAnagrammedPalindrome(x),
+      },
+      {
         value: 'isograms',
         label: 'Isograms',
         desc: 'Words containing no repeating letters, e.g. UNCOPYRIGHTABLE',

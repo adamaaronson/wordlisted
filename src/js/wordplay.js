@@ -551,6 +551,18 @@ export default class Wordplay {
     );
   }
 
+  static isAnagrammedPalindrome(word) {
+    if (this.isPalindrome(word)) {
+      return false;
+    }
+    const letterCounts = new Map();
+    for (const letter of word) {
+      letterCounts.set(letter, (letterCounts.get(letter) ?? 0) + 1);
+    }
+    const counts = [...letterCounts.values()];
+    return counts.filter((x) => x % 2 === 1).length <= 1;
+  }
+
   static isTriangular(word) {
     const letterCounts = new Map();
     for (const letter of word) {
