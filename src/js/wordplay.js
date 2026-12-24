@@ -953,4 +953,26 @@ export default class Wordplay {
     }
     return longest;
   }
+
+  static moveLettersLater(word, letters) {
+    if (!word.includes(letters)) {
+      return [];
+    }
+
+    const possibilities = new Set();
+
+    for (let i = 0; i <= word.length - letters.length; i++) {
+      if (word.slice(i, i + letters.length) === letters) {
+        const left = word.slice(0, i);
+        const right = word.slice(i + letters.length);
+        for (let j = 1; j <= word.length - i - letters.length; j++) {
+          possibilities.add(
+            left + right.slice(0, j) + letters + right.slice(j),
+          );
+        }
+      }
+    }
+
+    return [...possibilities];
+  }
 }

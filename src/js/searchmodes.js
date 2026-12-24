@@ -282,6 +282,14 @@ const searchModes = [
         func: (str) => (x) => x + str,
       },
       {
+        value: 'move letters',
+        label: 'Move letters',
+        desc: 'Pairs of words formed by moving the given letters later in the word, e.g. RE yields CREATED → CATERED',
+        fields: ['Letters'],
+        type: searchTypes.MULTIPAIRS,
+        func: (str) => (x) => Wordplay.moveLettersLater(x, str),
+      },
+      {
         value: 'anagramwith',
         label: 'Anagram with',
         desc: 'Pairs of words formed by anagramming one word along with the given word, e.g. FOUR yields TEN → FORTUNE',
