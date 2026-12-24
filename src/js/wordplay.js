@@ -225,6 +225,14 @@ export default class Wordplay {
     return word === this.reverse(word);
   }
 
+  // returns whether word is almost a palindrome
+  static isAlmostPalindrome(word) {
+    return (
+      this.getDistance(word, this.reverse(word)) <= 2 &&
+      !this.isPalindrome(word)
+    );
+  }
+
   // returns reversed word if alphabetically greater, or nothing otherwise
   static getSemordnilap(word) {
     var reversed = this.reverse(word);
