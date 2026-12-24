@@ -564,6 +564,14 @@ const searchModes = [
         func: () => (x) => Wordplay.isTriangular(x),
       },
       {
+        value: 'fibonacci',
+        label: 'Fibonacci',
+        desc: 'Words whose letter frequencies form the start of the Fibonacci sequence, e.g. SELFLESSNESS',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isFibonacci(x),
+      },
+      {
         value: 'paired-letters',
         label: 'Paired letters',
         desc: 'Words whose letters all appear an even number of times, e.g. SNIFFINESSES',
