@@ -580,6 +580,14 @@ const searchModes = [
         func: () => (x) => Wordplay.isPairedLetters(x),
       },
       {
+        value: 'leftovers',
+        label: 'Leftovers',
+        desc: 'Words whose letters all appear twice, except for one that only appears once, e.g. ANTIPERSPIRANTS',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isLeftovers(x),
+      },
+      {
         value: 'alphabetical',
         label: 'Alphabetical',
         desc: 'Words whose letters are in alphabetical order, e.g. FORTY',

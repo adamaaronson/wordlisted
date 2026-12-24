@@ -538,6 +538,19 @@ export default class Wordplay {
     return letterCounts.values().every((count) => count % 2 === 0);
   }
 
+  static isLeftovers(word) {
+    const letterCounts = new Map();
+    for (const letter of word) {
+      letterCounts.set(letter, (letterCounts.get(letter) ?? 0) + 1);
+    }
+    const counts = [...letterCounts.values()];
+    return (
+      new Set(counts).size === 2 &&
+      counts.filter((x) => x === 1).length === 1 &&
+      Math.max(...counts) === 2
+    );
+  }
+
   static isTriangular(word) {
     const letterCounts = new Map();
     for (const letter of word) {
