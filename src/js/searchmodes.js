@@ -461,7 +461,7 @@ const searchModes = [
       {
         value: 'palindromes',
         label: 'Palindromes',
-        desc: 'Words spelled the same forward and backward, e.g. RACECAR',
+        desc: 'Words spelled the same forward and backward, e.g. ROTATOR',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isPalindrome(x),
@@ -469,7 +469,7 @@ const searchModes = [
       {
         value: 'almost-palindromes',
         label: 'Almost palindromes',
-        desc: 'Words spelled the same forward and backward if you change one letter, e.g. SECTILITIES',
+        desc: 'Words spelled the same forward and backward if you change one letter, e.g. REENGINEER',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isAlmostPalindrome(x),
@@ -485,7 +485,7 @@ const searchModes = [
       {
         value: 'curtailed-palindromes',
         label: 'Curtailed palindromes',
-        desc: 'Words spelled the same forward and backward if the first letter is added at the end, e.g. AGNIZING',
+        desc: 'Words spelled the same forward and backward if the first letter is added at the end, e.g. IGNITING',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isPalindrome(x.slice(1)),
