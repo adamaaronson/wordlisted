@@ -1061,6 +1061,14 @@ const searchModes = [
         func: () => (x) => Wordplay.getWordScore(x) / x.length,
       },
       {
+        value: 'distinct-letters',
+        label: 'Distinct letters',
+        desc: 'Number of distinct letters in each word, e.g. ALFALFA is 3',
+        fields: [],
+        type: searchTypes.STATS,
+        func: () => (x) => new Set(x).size,
+      },
+      {
         value: 'alphabet-run',
         label: 'Alphabet run',
         desc: 'Length of the longest alphabet run found consecutively in each word, e.g. UNDERSTUDY is 4 (RSTU)',
