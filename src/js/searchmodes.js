@@ -1175,6 +1175,14 @@ const searchModes = [
         func: () => (x) => Wordplay.getLongestPalindromicSubsequence(x),
       },
       {
+        value: 'alphabet-range',
+        label: 'Alphabet range',
+        desc: "Each word's range of letter position in the alphabet, including both endpoints, e.g. TUTU is 2",
+        fields: [],
+        type: searchTypes.STATS,
+        func: () => (x) => Wordplay.getAlphabetRange(x),
+      },
+      {
         value: 'alphabet-standard-deviation',
         label: 'Alphabet standard deviation',
         desc: "Each word's standard deviation of letter position in the alphabet, e.g. TUTU is 0.5",

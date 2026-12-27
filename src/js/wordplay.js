@@ -867,6 +867,12 @@ export default class Wordplay {
     );
   }
 
+  static getAlphabetRange(word) {
+    word = this.removeDiacritics(word);
+    const codes = Array.from(word, (char) => char.charCodeAt(0));
+    return Math.max(...codes) - Math.min(...codes) + 1;
+  }
+
   static getSubstrings(word) {
     const substrings = new Set();
     for (let i = 0; i < word.length; i++) {
