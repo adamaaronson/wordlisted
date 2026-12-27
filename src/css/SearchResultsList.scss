@@ -37,6 +37,11 @@ $table-padding: 8px;
   text-align: right;
   padding-right: $table-padding;
   padding-left: $table-padding;
+
+  @media (max-width: $mobile-width) {
+    padding-left: 2px;
+    padding-right: 6px;
+  }
 }
 
 .results-word {
@@ -71,6 +76,10 @@ $table-padding: 8px;
 .results-score-header {
   padding-left: $table-padding * 2;
   text-align: right;
+
+  @media (max-width: $mobile-width) {
+    padding-left: 4px;
+  }
 }
 
 .results-set-count-header,
@@ -103,7 +112,7 @@ $table-padding: 8px;
   padding-right: 50px;
 
   @media (max-width: $mobile-width) {
-    padding-right: $spacer;
+    padding-right: 10px;
   }
 }
 

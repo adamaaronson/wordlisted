@@ -1069,6 +1069,14 @@ const searchModes = [
         func: () => (x) => new Set(x).size,
       },
       {
+        value: 'double-letters',
+        label: 'Double letters',
+        desc: 'Number of double letters in each word, e.g. COMMITTEE is 3',
+        fields: [],
+        type: searchTypes.STATS,
+        func: () => (x) => Wordplay.getRegexCount(x, '(.)\\1'),
+      },
+      {
         value: 'alphabet-run',
         label: 'Alphabet run',
         desc: 'Length of the longest alphabet run found consecutively in each word, e.g. UNDERSTUDY is 4 (RSTU)',
