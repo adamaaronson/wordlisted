@@ -1050,7 +1050,8 @@ const searchModes = [
         desc: "Each word's average Scrabble value, e.g. ZOO is 4",
         fields: [],
         type: searchTypes.STATS,
-        func: () => (x) => Wordplay.getScrabbleScore(x) / x.length,
+        func: () => (x) =>
+          Wordplay.getScrabbleScore(x) / Wordplay.toAlphabetLetters(x).length,
       },
       {
         value: 'word-points',
@@ -1066,7 +1067,8 @@ const searchModes = [
         desc: "Each word's average word points, where A is 1 and Z is 26, e.g. CAB is 2",
         fields: [],
         type: searchTypes.STATS,
-        func: () => (x) => Wordplay.getWordScore(x) / x.length,
+        func: () => (x) =>
+          Wordplay.getWordScore(x) / Wordplay.toAlphabetLetters(x).length,
       },
       {
         value: 'distinct-letters',

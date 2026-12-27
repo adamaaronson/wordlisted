@@ -24,6 +24,13 @@ export default class Wordplay {
     return word.normalize('NFD').replace(/\p{Diacritic}/gu, '');
   }
 
+  // returns word with only alphabetic characters
+  static toAlphabetLetters(word) {
+    return [...this.removeDiacritics(word)]
+      .filter((letter) => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.includes(letter))
+      .join('');
+  }
+
   // returns whether word1 and word2 are anagrams
   static areAnagrams(word1, word2) {
     var sortedWord1 = this.sort(word1);
@@ -839,16 +846,13 @@ export default class Wordplay {
       Z: 10,
     };
 
-    return [...this.removeDiacritics(word)].reduce((score, char) => {
-      return score + (SCRABBLE_VALUES[char] || 1);
+    return [...this.toAlphabetLetters(word)].reduce((score, char) => {
+      return score + SCRABBLE_VALUES[char];
     }, 0);
   }
 
   static getWordScore(word) {
-    word = [...word].filter((letter) =>
-      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.includes(letter),
-    );
-    return [...this.removeDiacritics(word)].reduce((score, char) => {
+    return [...this.toAlphabetLetters(word)].reduce((score, char) => {
       return score + (char.charCodeAt(0) - 64);
     }, 0);
   }
@@ -865,22 +869,16 @@ export default class Wordplay {
   }
 
   static getAlphabetStandardDeviation(word) {
-    word = this.removeDiacritics(word);
-    word = [...word].filter((letter) =>
-      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.includes(letter),
-    );
     return this.populationStandardDeviation(
-      Array.from(word, (char) => char.charCodeAt(0)),
+      Array.from(this.toAlphabetLetters(word), (char) => char.charCodeAt(0)),
       true,
     );
   }
 
   static getAlphabetRange(word) {
-    word = this.removeDiacritics(word);
-    word = [...word].filter((letter) =>
-      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.includes(letter),
+    const codes = Array.from(this.toAlphabetLetters(word), (char) =>
+      char.charCodeAt(0),
     );
-    const codes = Array.from(word, (char) => char.charCodeAt(0));
     return Math.max(...codes) - Math.min(...codes) + 1;
   }
 
