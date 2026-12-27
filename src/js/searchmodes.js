@@ -531,6 +531,14 @@ const searchModes = [
         func: () => (x) => Wordplay.isMonovoc(x),
       },
       {
+        value: 'monoconsonantal',
+        label: 'Monoconsonantal',
+        desc: 'Words containing only one distinct consonant, e.g. ASSESSES',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isMonoconsonantal(x),
+      },
+      {
         value: 'alternating-vowels',
         label: 'Alternating vowels',
         desc: 'Words that alternate between consonants and vowels, e.g. OVERIMAGINATIVE',

@@ -127,13 +127,15 @@ export default class Wordplay {
 
   // returns whether word is monovoc
   static isMonovoc(word) {
-    let vowels = 0;
-    for (let vowel of ['A', 'E', 'I', 'O', 'U', 'Y']) {
-      if (word.includes(vowel)) {
-        vowels++;
-      }
-    }
-    return vowels === 1;
+    return [...'AEIOUY'].filter((vowel) => word.includes(vowel)).length === 1;
+  }
+
+  // returns whether word is monovoc
+  static isMonoconsonantal(word) {
+    return (
+      [...'BCDFGHJKLMNPQRSTVWXZ'].filter((vowel) => word.includes(vowel))
+        .length === 1
+    );
   }
 
   // strips word of its vowels
@@ -843,6 +845,9 @@ export default class Wordplay {
   }
 
   static getWordScore(word) {
+    word = [...word].filter((letter) =>
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.includes(letter),
+    );
     return [...this.removeDiacritics(word)].reduce((score, char) => {
       return score + (char.charCodeAt(0) - 64);
     }, 0);
@@ -861,6 +866,9 @@ export default class Wordplay {
 
   static getAlphabetStandardDeviation(word) {
     word = this.removeDiacritics(word);
+    word = [...word].filter((letter) =>
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.includes(letter),
+    );
     return this.populationStandardDeviation(
       Array.from(word, (char) => char.charCodeAt(0)),
       true,
@@ -869,6 +877,9 @@ export default class Wordplay {
 
   static getAlphabetRange(word) {
     word = this.removeDiacritics(word);
+    word = [...word].filter((letter) =>
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.includes(letter),
+    );
     const codes = Array.from(word, (char) => char.charCodeAt(0));
     return Math.max(...codes) - Math.min(...codes) + 1;
   }
