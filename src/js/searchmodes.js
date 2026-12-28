@@ -456,7 +456,7 @@ const searchModes = [
       {
         value: 'qwerty-shift-sets',
         label: 'QWERTY shift sets',
-        desc: 'Sets of words that translate to each other by shifting the keys uniformly on a QWERTY keyboard, e.g. WAXIER, ESCORT',
+        desc: 'Sets of words that translate to each other by shifting the keys uniformly on a QWERTY keyboard, e.g. ESCORT, WAXIER',
         fields: [],
         type: searchTypes.SETS,
         func: () => (x) => Wordplay.qwertyShiftNormalize(x),
