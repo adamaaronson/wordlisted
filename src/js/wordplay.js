@@ -752,6 +752,47 @@ export default class Wordplay {
     return nums.map((num) => String.fromCharCode(num)).join('');
   }
 
+  static qwertyShiftNormalize(word) {
+    word = this.toAlphabetLetters(word);
+    const qwerty = {
+      A: [1, 0],
+      B: [2, 4],
+      C: [2, 2],
+      D: [1, 2],
+      E: [0, 2],
+      F: [1, 3],
+      G: [1, 4],
+      H: [1, 5],
+      I: [0, 7],
+      J: [1, 6],
+      K: [1, 7],
+      L: [1, 8],
+      M: [2, 6],
+      N: [2, 5],
+      O: [0, 8],
+      P: [0, 9],
+      Q: [0, 0],
+      R: [0, 3],
+      S: [1, 1],
+      T: [0, 4],
+      U: [0, 6],
+      V: [2, 3],
+      W: [0, 1],
+      X: [2, 1],
+      Y: [0, 5],
+      Z: [2, 0],
+    };
+    const coords = [...word].map((letter) => qwerty[letter]);
+    const diffs = [];
+    for (let i = 1; i < coords.length; i++) {
+      diffs.push([
+        coords[i][0] - coords[i - 1][0],
+        coords[i][1] - coords[i - 1][1],
+      ]);
+    }
+    return JSON.stringify(diffs);
+  }
+
   static caesarShift(word, shift) {
     const nums = [];
     const A = 65;
