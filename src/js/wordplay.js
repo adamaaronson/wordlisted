@@ -31,6 +31,15 @@ export default class Wordplay {
       .join('');
   }
 
+  // returns word's letter counts
+  static getLetterCounts(word) {
+    const letterCounts = new Map();
+    for (const letter of word) {
+      letterCounts.set(letter, (letterCounts.get(letter) ?? 0) + 1);
+    }
+    return letterCounts;
+  }
+
   // returns whether word1 and word2 are anagrams
   static areAnagrams(word1, word2) {
     var sortedWord1 = this.sort(word1);
@@ -531,28 +540,18 @@ export default class Wordplay {
   }
 
   static isRectangular(word) {
-    const letterCounts = new Map();
-    for (const letter of word) {
-      letterCounts.set(letter, (letterCounts.get(letter) ?? 0) + 1);
-    }
-    const counts = new Set(letterCounts.values());
+    const counts = new Set(this.getLetterCounts(word).values());
     return counts.size === 1 && !counts.has(1);
   }
 
   static isPairedLetters(word) {
-    const letterCounts = new Map();
-    for (const letter of word) {
-      letterCounts.set(letter, (letterCounts.get(letter) ?? 0) + 1);
-    }
-    return letterCounts.values().every((count) => count % 2 === 0);
+    return this.getLetterCounts(word)
+      .values()
+      .every((count) => count % 2 === 0);
   }
 
   static isLeftovers(word) {
-    const letterCounts = new Map();
-    for (const letter of word) {
-      letterCounts.set(letter, (letterCounts.get(letter) ?? 0) + 1);
-    }
-    const counts = [...letterCounts.values()];
+    const counts = [...this.getLetterCounts(word).values()];
     return (
       new Set(counts).size === 2 &&
       counts.filter((x) => x === 1).length === 1 &&
@@ -564,29 +563,24 @@ export default class Wordplay {
     if (this.isPalindrome(word)) {
       return false;
     }
-    const letterCounts = new Map();
-    for (const letter of word) {
-      letterCounts.set(letter, (letterCounts.get(letter) ?? 0) + 1);
-    }
-    const counts = [...letterCounts.values()];
-    return counts.filter((x) => x % 2 === 1).length <= 1;
+    return (
+      this.getLetterCounts(word)
+        .values()
+        .filter((x) => x % 2 === 1).length <= 1
+    );
   }
 
   static isTriangular(word) {
-    const letterCounts = new Map();
-    for (const letter of word) {
-      letterCounts.set(letter, (letterCounts.get(letter) ?? 0) + 1);
-    }
-    const counts = [...letterCounts.values()].toSorted((a, b) => a - b);
+    const counts = [...this.getLetterCounts(word).values()].toSorted(
+      (a, b) => a - b,
+    );
     return counts.every((val, index) => val === index + 1);
   }
 
   static isFibonacci(word) {
-    const letterCounts = new Map();
-    for (const letter of word) {
-      letterCounts.set(letter, (letterCounts.get(letter) ?? 0) + 1);
-    }
-    const counts = [...letterCounts.values()].toSorted((a, b) => a - b);
+    const counts = [...this.getLetterCounts(word).values()].toSorted(
+      (a, b) => a - b,
+    );
 
     return (
       counts.length >= 2 &&
@@ -602,10 +596,7 @@ export default class Wordplay {
   }
 
   static subtract(word1, word2) {
-    const letterCounts = new Map();
-    for (const letter of word1) {
-      letterCounts.set(letter, (letterCounts.get(letter) ?? 0) + 1);
-    }
+    const letterCounts = this.getLetterCounts(word1);
     for (const letter of word2) {
       const count = letterCounts.get(letter) ?? 0;
       if (count === 0) {
