@@ -739,7 +739,7 @@ const searchModes = [
       {
         value: 'alphabet-quadratic',
         label: 'Alphabet quadratic',
-        desc: "Words whose letters' alphabetic positions form a quadratic sequence, e.g. DRUM",
+        desc: 'Words whose letter positions in the alphabet form a quadratic sequence, e.g. DRUM',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isAlphabetQuadratic(x),
@@ -747,7 +747,7 @@ const searchModes = [
       {
         value: 'alphabet-cubic',
         label: 'Alphabet cubic',
-        desc: "Words whose letters' alphabetic positions form a cubic sequence, e.g. JIGGLY",
+        desc: 'Words whose letter positions in the alphabet form a cubic sequence, e.g. JIGGLY',
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isAlphabetCubic(x),
