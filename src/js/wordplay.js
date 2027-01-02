@@ -131,14 +131,14 @@ export default class Wordplay {
 
   // returns whether word is supervocalic
   static isSupervocalic(word) {
-    return (
-      this.isScrabbleWord('AEIOU', word) &&
-      !this.isScrabbleWord('AA', word) &&
-      !this.isScrabbleWord('EE', word) &&
-      !this.isScrabbleWord('II', word) &&
-      !this.isScrabbleWord('OO', word) &&
-      !this.isScrabbleWord('UU', word)
-    );
+    const letterCounts = this.getLetterCounts(word);
+    return [...'AEIOU'].every((letter) => letterCounts.get(letter) === 1);
+  }
+
+  // returns whether word is euryvocalic
+  static isEuryvocalic(word) {
+    const letterCounts = this.getLetterCounts(word);
+    return [...'AEIOUY'].every((letter) => letterCounts.get(letter) === 1);
   }
 
   // returns whether word is monovoc

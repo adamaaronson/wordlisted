@@ -464,7 +464,7 @@ const searchModes = [
     ],
   },
   {
-    label: 'Huh, neat',
+    label: 'Word properties',
     options: [
       {
         value: 'palindromes',
@@ -525,10 +525,54 @@ const searchModes = [
       {
         value: 'supervocalics',
         label: 'Supervocalics',
-        desc: 'Words containing all five vowels exactly once, e.g. EDUCATION',
+        desc: "Words containing A, E, I, O, and U exactly once, with any number of Y's, e.g. EDUCATION",
         fields: [],
         type: searchTypes.SINGLE,
         func: () => (x) => Wordplay.isSupervocalic(x),
+      },
+      {
+        value: 'supervocalics-in-order',
+        label: 'Supervocalics in order',
+        desc: "Words containing A, E, I, O, and U exactly once in the right order, with any number of Y's, e.g. EDUCATION",
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.isSupervocalic(x) && Wordplay.isSpread('AEIOU', x),
+      },
+      {
+        value: 'supervocalics-in-reverse',
+        label: 'Supervocalics in reverse',
+        desc: "Words containing A, E, I, O, and U exactly once in reverse order, with any number of Y's, e.g. SUBCONTINENTAL",
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.isSupervocalic(x) && Wordplay.isSpread('UOIEA', x),
+      },
+      {
+        value: 'euryvocalics',
+        label: 'Euryvocalics',
+        desc: 'Words containing A, E, I, O, U, and Y exactly once, e.g. EUKARYOTIC',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isEuryvocalic(x),
+      },
+      {
+        value: 'euryvocalics-in-order',
+        label: 'Euryvocalics in order',
+        desc: 'Words containing A, E, I, O, U, and Y exactly once in the right order, e.g. FACETIOUSLY',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.isEuryvocalic(x) && Wordplay.isSpread('AEIOUY', x),
+      },
+      {
+        value: 'euryvocalics-in-reverse',
+        label: 'Euryvocalics in reverse',
+        desc: 'Words containing A, E, I, O, U, and Y exactly once in reverse order, e.g. SYRUP OF IPECAC',
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) =>
+          Wordplay.isEuryvocalic(x) && Wordplay.isSpread('YUOIEA', x),
       },
       {
         value: 'monovocs',
