@@ -1148,4 +1148,12 @@ export default class Wordplay {
     }
     return [];
   }
+
+  static getLetterChanges(word) {
+    const letterChanges = [];
+    for (let i = 0; i < word.length; i++) {
+      letterChanges.push(word.slice(0, i) + '_' + word.slice(i + 1));
+    }
+    return letterChanges;
+  }
 }

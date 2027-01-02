@@ -419,6 +419,14 @@ const searchModes = [
         func: () => (x) => Wordplay.getLetterBank(x),
       },
       {
+        value: 'letter-change-sets',
+        label: 'Letter change sets',
+        desc: 'Sets of words formed by changing the letter in a particular position, e.g. CANNON, CANTON, CANYON',
+        fields: [],
+        type: searchTypes.SETS,
+        func: () => (x) => Wordplay.getLetterChanges(x),
+      },
+      {
         value: 'consonantcy-sets',
         label: 'Consonantcy sets',
         desc: 'Sets of words that share the same consonants in the same order, e.g. SNORT, SENORITA, SONORITY, SENIORITY',

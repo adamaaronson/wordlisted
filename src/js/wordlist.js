@@ -143,11 +143,14 @@ export default class Wordlist {
     const map = new Map();
     for (const word of this.list) {
       const mapWord = func(word);
-      if (map.has(mapWord)) {
-        map.get(mapWord).push(word);
-      } else {
-        map.set(mapWord, [word]);
-      }
+      const mapWords = typeof mapWord === 'string' ? [mapWord] : mapWord;
+      mapWords.forEach((mapWord) => {
+        if (map.has(mapWord)) {
+          map.get(mapWord).push(word);
+        } else {
+          map.set(mapWord, [word]);
+        }
+      });
     }
     return [...map.values().filter((set) => set.length > 1)];
   }
