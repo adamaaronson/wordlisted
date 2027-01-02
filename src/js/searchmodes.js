@@ -785,10 +785,10 @@ const searchModes = [
       {
         value: 'contains-other',
         label: 'Contains other',
-        desc: 'Pairs of words where one word contains the other, e.g. HOMEOWNER → MEOW',
+        desc: 'Pairs of words where one word contains the other somewhere in the middle, e.g. HOMEOWNER → MEOW',
         fields: [],
         type: searchTypes.MULTIPAIRS,
-        func: () => (x) => Wordplay.getSubstrings(x),
+        func: () => (x) => Wordplay.getProperSubstrings(x),
       },
       {
         value: 'starts-with-other',

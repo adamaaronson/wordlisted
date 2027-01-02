@@ -924,6 +924,16 @@ export default class Wordplay {
     return [...substrings];
   }
 
+  static getProperSubstrings(word) {
+    const substrings = new Set();
+    for (let i = 1; i < word.length; i++) {
+      for (let j = i + 1; j < word.length; j++) {
+        substrings.add(word.slice(i, j));
+      }
+    }
+    return [...substrings];
+  }
+
   static getPrefixes(word) {
     const substrings = new Set();
     for (let i = 1; i <= word.length; i++) {
