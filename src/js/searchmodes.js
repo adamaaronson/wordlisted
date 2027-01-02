@@ -737,6 +737,22 @@ const searchModes = [
         func: () => (x) => Wordplay.isAlphabetLine(x),
       },
       {
+        value: 'alphabet-quadratic',
+        label: 'Alphabet quadratic',
+        desc: "Words whose letters' alphabetic positions form a quadratic sequence, e.g. DRUM",
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isAlphabetQuadratic(x),
+      },
+      {
+        value: 'alphabet-cubic',
+        label: 'Alphabet cubic',
+        desc: "Words whose letters' alphabetic positions form a cubic sequence, e.g. JIGGLY",
+        fields: [],
+        type: searchTypes.SINGLE,
+        func: () => (x) => Wordplay.isAlphabetCubic(x),
+      },
+      {
         value: 'alphabet-circle',
         label: 'Alphabet circle',
         desc: 'Words that can be written on an alphabet circle without intersecting, e.g. BEGLAMOURS',

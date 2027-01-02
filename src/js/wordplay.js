@@ -848,6 +848,39 @@ export default class Wordplay {
     return charCodes.every((n, i) => i === 0 || n - charCodes[i - 1] === diff);
   }
 
+  static isAlphabetQuadratic(word) {
+    if (this.isAlphabetLine(word)) {
+      return false;
+    }
+    const charCodes = Array.from(word, (char) => char.charCodeAt(0));
+    if (charCodes.length < 4) {
+      return true;
+    }
+    const secondDiff = charCodes[2] - 2 * charCodes[1] + charCodes[0];
+    return charCodes.every(
+      (n, i) =>
+        i < 2 || n - 2 * charCodes[i - 1] + charCodes[i - 2] === secondDiff,
+    );
+  }
+
+  static isAlphabetCubic(word) {
+    if (this.isAlphabetLine(word) || this.isAlphabetQuadratic(word)) {
+      return false;
+    }
+    const charCodes = Array.from(word, (char) => char.charCodeAt(0));
+    if (charCodes.length < 5) {
+      return true;
+    }
+    const thirdDiff =
+      charCodes[3] - 3 * charCodes[2] + 3 * charCodes[1] - charCodes[0];
+    return charCodes.every(
+      (n, i) =>
+        i < 3 ||
+        n - 3 * charCodes[i - 1] + 3 * charCodes[i - 2] - charCodes[i - 3] ===
+          thirdDiff,
+    );
+  }
+
   static getScrabbleScore(word) {
     const SCRABBLE_VALUES = {
       A: 1,
